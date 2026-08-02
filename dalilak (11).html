@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليلك | Dalilak</title>
+    <!-- استدعاء خطوط جوجل (Cairo للعربية و Roboto للغات الأخرى) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.setAttribute('data-theme', 'light');
+        }
+    </script>
+
+    <style>
+        :root {
+            /* الألوان الأساسية للنمط الغامق (رمادي داكن احترافي) */
+            --bg-body: #121212; 
+            --bg-panel: #1e1e1e; 
+            --text-main: #fcfcfc;
+            --text-card: #1a1a1a;
+            --border-color: #333333;
+            
+            /* أزرار وعناصر تفاعلية */
+            --btn-bg: #2a2a2a;
+            --btn-text: #fff;
+            --btn-hover: #404040;
+            --step-bg: #181818;
+            --step-num-bg: #555555;
+            --shadow-color: rgba(0,0,0,0.5);
+            
+            /* ألوان الخانات (للنمط الغامق - ألوان باستيل هادئة) */
+            --color-card-1: #b3c2bb; 
+            --color-card-2: #d6b8b0; 
+            --color-card-3: #c9c19f; 
+            --color-card-4: #b6a7cc; 
+            --color-card-5: #9ebdbb; 
+        }
+
+        /* متغيرات النمط الفاتح */
+        [data-theme="light"] {
+            --bg-body: #f8fafc;
+            --bg-panel: #ffffff;
+            --text-main: #1e293b;
+            --text-card: #1e293b; 
+            --border-color: #e2e8f0;
+            
+            --btn-bg: #e2e8f0;
+            --btn-text: #1e293b;
+            --btn-hover: #cbd5e1;
+            --step-bg: #f1f5f9;
+            --step-num-bg: #64748b;
+            --shadow-color: rgba(0,0,0,0.06);
+
+            /* ألوان الخانات (النمط الفاتح - تم تغميقها لتكون واضحة) */
+            --color-card-1: #98b3a5; 
+            --color-card-2: #c4998d; 
+            --color-card-3: #b8af84; 
+            --color-card-4: #9c89b8; 
+            --color-card-5: #7fa8a5; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* الخطوط للغات الأجنبية */
+        html[dir="ltr"] body { font-family: 'Roboto', sans-serif; }
+
+        header {
+            background-color: var(--bg-panel);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .logo { font-size: 1.8rem; font-weight: 800; }
+        .header-actions { display: flex; gap: 10px; }
+
+        .lang-select, .theme-btn {
+            background-color: var(--btn-bg); color: var(--btn-text);
+            border: none; padding: 0.5rem 1rem; border-radius: 8px;
+            cursor: pointer; font-family: inherit; font-weight: 600; font-size: 1rem;
+            transition: background-color 0.2s, color 0.2s; display: flex; align-items: center; justify-content: center;
+            outline: none;
+        }
+        .lang-select:hover, .theme-btn:hover { background-color: var(--btn-hover); }
+        .lang-select { appearance: none; padding-right: 2rem; background-image: url('data:image/svg+xml;utf8,<svg fill="%23ffffff" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>'); background-repeat: no-repeat; background-position-x: 95%; background-position-y: 50%; }
+        [data-theme="light"] .lang-select { background-image: url('data:image/svg+xml;utf8,<svg fill="%231e293b" height="24" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/><path d="M0 0h24v24H0z" fill="none"/></svg>'); }
+        html[dir="ltr"] .lang-select { background-position-x: 100%; }
+
+        .main-container {
+            display: flex; flex: 1; padding: 2rem; gap: 2rem; max-width: 1400px; margin: 0 auto; width: 100%;
+        }
+
+        .plan-section {
+            flex: 1; 
+            background: linear-gradient(145deg, var(--bg-panel), var(--step-bg));
+            padding: 3rem 2rem;
+            border-radius: 16px;
+            border: 2px dashed var(--border-color);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plan-section::before {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(90deg) scale(1.5);
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03); 
+            z-index: 0;
+            pointer-events: none;
+            text-transform: uppercase;
+            line-height: 1.1;
+            white-space: pre-wrap;
+            text-align: center;
+            width: 200%; 
+            transition: color 0.3s ease;
+        }
+        
+        html[lang="ar"] .plan-section::before { content: 'خطة التأسيس للمسلم الجديد \A خطة التأسيس للمسلم الجديد \A خطة التأسيس للمسلم الجديد \A خطة التأسيس للمسلم الجديد'; }
+        html[lang="en"] .plan-section::before { content: 'FOUNDATION PLAN FOR NEW MUSLIMS \A FOUNDATION PLAN FOR NEW MUSLIMS \A FOUNDATION PLAN FOR NEW MUSLIMS \A FOUNDATION PLAN FOR NEW MUSLIMS'; }
+        html[lang="ru"] .plan-section::before { content: 'БАЗОВЫЙ ПЛАН ДЛЯ НОВЫХ МУСУЛЬМАН \A БАЗОВЫЙ ПЛАН ДЛЯ НОВЫХ МУСУЛЬМАН \A БАЗОВЫЙ ПЛАН ДЛЯ НОВЫХ МУСУЛЬМАН \A БАЗОВЫЙ ПЛАН ДЛЯ НОВЫХ МУСУЛЬМАН'; font-size: 3.5rem; }
+        html[lang="es"] .plan-section::before { content: 'PLAN BÁSICO PARA NUEVOS MUSULMANES \A PLAN BÁSICO PARA NUEVOS MUSULMANES \A PLAN BÁSICO PARA NUEVOS MUSULMANES \A PLAN BÁSICO PARA NUEVOS MUSULMANES'; }
+        html[lang="it"] .plan-section::before { content: 'PIANO DI BASE PER NUOVI MUSULMANI \A PIANO DI BASE PER NUOVI MUSULMANI \A PIANO DI BASE PER NUOVI MUSULMANI \A PIANO DI BASE PER NUOVI MUSULMANI'; }
+        html[lang="zh"] .plan-section::before { content: '新穆斯林基础计划 \A 新穆斯林基础计划 \A 新穆斯林基础计划 \A 新穆斯林基础计划'; font-size: 3.5rem; line-height: 1.5; }
+
+        [data-theme="light"] .plan-section::before { color: rgba(0, 0, 0, 0.03); }
+
+        .plan-section:hover {
+            transform: scale(1.02);
+            border-color: var(--text-main);
+            box-shadow: 0 10px 30px var(--shadow-color);
+        }
+
+        .plan-icon, .plan-title, .plan-subtitle { position: relative; z-index: 1; }
+        .plan-icon { font-size: 6rem; margin-bottom: 1rem; opacity: 0.9; }
+        .plan-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 0; line-height: 1.3; }
+        .plan-subtitle { font-size: 1.3rem; font-weight: 600; opacity: 0.8; background: var(--btn-bg); padding: 0.6rem 2rem; border-radius: 30px; margin-top: 1rem; color: var(--btn-text); transition: background-color 0.3s, color 0.3s;}
+
+        .duties-section {
+            flex: 2; 
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 1.5rem;
+            align-content: start;
+        }
+
+        .duty-card {
+            padding: 2.5rem;
+            border-radius: 16px;
+            color: var(--text-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            min-height: 320px;
+            transition: background-color 0.3s ease;
+        }
+
+        .duty-card h3 { font-size: 2.5rem; margin-bottom: 1rem; font-weight: 800; line-height: 1.2; }
+        .duty-card p { font-size: 1.4rem; margin-bottom: 2rem; font-weight: 600; opacity: 0.9; line-height: 1.6; }
+
+        .sub-boxes-container {
+            display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: auto; padding-top: 1.5rem;
+            border-top: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .sub-box {
+            background-color: rgba(255,255,255,0.4);
+            border: 2px solid rgba(0,0,0,0.1);
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px; font-weight: 800; font-size: 1.3rem; 
+            color: var(--text-card); cursor: pointer; transition: all 0.2s ease;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+        }
+
+        .sub-box:hover { background-color: rgba(255,255,255,0.8); transform: translateY(-3px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+
+        [data-theme="light"] .sub-box { background-color: rgba(255,255,255,0.5); border-color: rgba(0,0,0,0.05); }
+        [data-theme="light"] .sub-box:hover { background-color: rgba(255,255,255,0.9); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        .card-1 { background-color: var(--color-card-1); }
+        .card-2 { background-color: var(--color-card-2); }
+        .card-3 { background-color: var(--color-card-3); }
+        .card-4 { background-color: var(--color-card-4); }
+        .card-5 { background-color: var(--color-card-5); }
+        
+        .screen-container {
+            display: none;
+            flex-direction: column; background-color: var(--bg-panel); padding: 3rem;
+            border-radius: 16px; border: 1px solid var(--border-color);
+            width: 100%; max-width: 1000px; margin: 2rem auto; min-height: 60vh;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .back-btn {
+            background: none; border: none; color: var(--text-main); font-size: 1.3rem;
+            cursor: pointer; display: flex; align-items: center; gap: 0.5rem;
+            margin-bottom: 2rem; font-family: inherit; width: fit-content; font-weight: 700;
+        }
+        .back-btn:hover { color: var(--btn-hover); }
+
+        .detail-title {
+            font-size: 2.5rem; margin-bottom: 2rem; color: var(--text-card);
+            padding: 1.2rem 2.5rem; border-radius: 12px; display: inline-block; font-weight: 800;
+        }
+
+        .detail-content { font-size: 1.4rem; line-height: 1.8; margin-bottom: 3rem; flex-grow: 1; color: var(--text-main); }
+
+        .detail-video-btn {
+            display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+            background-color: #e50914; color: white; text-decoration: none;
+            padding: 1rem 3rem; border-radius: 8px; font-weight: bold; font-size: 1.3rem;
+            transition: background 0.2s; align-self: flex-start; margin-top: auto; border: none;
+        }
+        .detail-video-btn:hover { background-color: #b20710; }
+
+        .slide-container { flex-grow: 1; display: none; flex-direction: column; animation: fadeIn 0.4s ease; }
+        .slide-container.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .slides-controls {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-top: 3rem; padding-top: 1.5rem; border-top: 2px solid var(--border-color);
+        }
+
+        .slide-btn {
+            background-color: var(--text-main); color: var(--bg-panel);
+            border: none; padding: 0.8rem 2rem; border-radius: 8px;
+            font-size: 1.2rem; font-weight: bold; cursor: pointer; transition: opacity 0.2s, background-color 0.3s, color 0.3s;
+        }
+        .slide-btn:hover { opacity: 0.8; }
+        .slide-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+        .slide-indicator { font-size: 1.2rem; font-weight: bold; opacity: 0.7; color: var(--text-main); }
+
+        .danger-highlight {
+            background: rgba(220, 53, 69, 0.15); border-right: 6px solid #dc3545; 
+            padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;
+            color: #ff6b76; font-size: 1.4rem; font-weight: bold;
+        }
+        html[dir="ltr"] .danger-highlight { border-right: none; border-left: 6px solid #dc3545; }
+        [data-theme="light"] .danger-highlight { color: #dc3545; background: rgba(220, 53, 69, 0.08); }
+
+        .golden-highlight {
+            background: rgba(255, 193, 7, 0.15); border-right: 6px solid #ffc107;
+            padding: 1.5rem; border-radius: 8px; margin: 1.5rem 0;
+            color: #ffca2c; font-size: 1.4rem; font-weight: bold;
+        }
+        html[dir="ltr"] .golden-highlight { border-right: none; border-left: 6px solid #ffc107; }
+        [data-theme="light"] .golden-highlight { color: #b08200; background: rgba(255, 193, 7, 0.1); }
+
+        .tabs-wrapper { display: flex; gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .tab-btn {
+            flex: 1; padding: 1rem; text-align: center; background: var(--step-bg);
+            border: 2px solid var(--border-color); border-radius: 8px; cursor: pointer;
+            font-size: 1.3rem; font-weight: 800; color: var(--text-main); transition: all 0.2s;
+        }
+        .tab-btn.active { background: var(--text-main); color: var(--bg-panel); border-color: var(--text-main); }
+        .tab-content { background: var(--step-bg); padding: 2rem; border-radius: 8px; border: 1px solid var(--border-color); display: none; animation: fadeIn 0.3s; color: var(--text-main);}
+        .tab-content.active { display: block; }
+
+        .sub-tabs-wrapper { display: flex; gap: 0.5rem; margin: 1.5rem 0; flex-wrap: wrap; }
+        .sub-tab-btn { background: var(--bg-body); border: 1px solid var(--border-color); padding: 0.6rem 1.2rem; border-radius: 20px; font-weight: bold; font-size: 1.1rem; cursor: pointer; color: var(--text-main); transition: background-color 0.3s, color 0.3s; }
+        .sub-tab-btn.active { background: var(--step-num-bg); color: white; border-color: var(--step-num-bg); }
+        .sub-tab-content { display: none; padding: 1rem; font-size: 1.3rem; background: var(--bg-body); border-radius: 8px; margin-top: 1rem; color: var(--text-main); transition: background-color 0.3s;}
+        .sub-tab-content.active { display: block; animation: fadeIn 0.3s; }
+
+        /* Multi-language Display Logic */
+        html[lang="ar"] .en, html[lang="ar"] .ru, html[lang="ar"] .es, html[lang="ar"] .it, html[lang="ar"] .zh { display: none !important; }
+        html[lang="en"] .ar, html[lang="en"] .ru, html[lang="en"] .es, html[lang="en"] .it, html[lang="en"] .zh { display: none !important; }
+        html[lang="ru"] .ar, html[lang="ru"] .en, html[lang="ru"] .es, html[lang="ru"] .it, html[lang="ru"] .zh { display: none !important; }
+        html[lang="es"] .ar, html[lang="es"] .en, html[lang="es"] .ru, html[lang="es"] .it, html[lang="es"] .zh { display: none !important; }
+        html[lang="it"] .ar, html[lang="it"] .en, html[lang="it"] .ru, html[lang="it"] .es, html[lang="it"] .zh { display: none !important; }
+        html[lang="zh"] .ar, html[lang="zh"] .en, html[lang="zh"] .ru, html[lang="zh"] .es, html[lang="zh"] .it { display: none !important; }
+
+        @media (max-width: 900px) {
+            .main-container { flex-direction: column; }
+            .plan-section, .duties-section { width: 100%; flex: none; }
+            .duty-card h3 { font-size: 2.2rem; } .duty-card p { font-size: 1.3rem; }
+            .sub-box { font-size: 1.2rem; }
+            .tabs-wrapper { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <span class="ar">دليلك</span>
+            <span class="en">Dalilak</span>
+            <span class="ru">Путеводитель</span>
+            <span class="es">Tu Guía</span>
+            <span class="it">La Tua Guida</span>
+            <span class="zh">你的指南</span>
+        </div>
+        <div class="header-actions">
+            <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Change Theme">☀️</button>
+            <select class="lang-select" id="lang-select" onchange="changeLanguage(this.value)">
+                <option value="ar">العربية</option>
+                <option value="en">English</option>
+                <option value="ru">Русский</option>
+                <option value="es">Español</option>
+                <option value="it">Italiano</option>
+                <option value="zh">中文</option>
+            </select>
+        </div>
+    </header>
+
+    <div class="main-container" id="main-view">
+        
+        <aside class="plan-section" onclick="openSlides()">
+            <h2 class="plan-title ar">خطة التأسيس للمسلم الجديد</h2>
+            <h2 class="plan-title en">Foundation Plan for New Muslims</h2>
+            <h2 class="plan-title ru">Базовый План для Новых Мусульман</h2>
+            <h2 class="plan-title es">Plan Básico para Nuevos Musulmanes</h2>
+            <h2 class="plan-title it">Piano di Base per Nuovi Musulmani</h2>
+            <h2 class="plan-title zh">新穆斯林基础计划</h2>
+            
+            <div class="plan-icon">🗺️</div>
+            
+            <div class="plan-subtitle ar">اضغط هنا للبدء خطوة بخطوة ➔</div>
+            <div class="plan-subtitle en">Click here to start step-by-step ➔</div>
+            <div class="plan-subtitle ru">Нажмите здесь, чтобы начать ➔</div>
+            <div class="plan-subtitle es">Haz clic aquí para empezar ➔</div>
+            <div class="plan-subtitle it">Clicca qui per iniziare ➔</div>
+            <div class="plan-subtitle zh">点击这里逐步开始 ➔</div>
+        </aside>
+
+        <section class="duties-section">
+            
+            <div class="duty-card card-1">
+                <div>
+                    <h3 class="ar">أولاً: أركان الإسلام (الواجبات الأساسية)</h3>
+                    <p class="ar">القواعد التي يبنى عليها الدين، ولا يكتمل إسلام المرء إلا بها.</p>
+                    
+                    <h3 class="en">First: Pillars of Islam</h3>
+                    <p class="en">The core foundations upon which the religion is built.</p>
+                    
+                    <h3 class="ru">1. Основы Ислама</h3>
+                    <p class="ru">Главные столпы, на которых строится религия.</p>
+                    
+                    <h3 class="es">1. Pilares del Islam</h3>
+                    <p class="es">Los fundamentos básicos sobre los que se construye la religión.</p>
+                    
+                    <h3 class="it">1. Pilastri dell'Islam</h3>
+                    <p class="it">I fondamenti principali su cui si basa la religione.</p>
+                    
+                    <h3 class="zh">一、伊斯兰教的五大支柱</h3>
+                    <p class="zh">宗教建立的核心基础，穆斯林的信仰建立于此。</p>
+                </div>
+                <div class="sub-boxes-container">
+                    <div class="sub-box" onclick="showSubItem('cat1', 0)"><span class="ar">الشهادتان</span><span class="en">Shahada</span><span class="ru">Шахада</span><span class="es">Shahada</span><span class="it">Shahada</span><span class="zh">作证词</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat1', 1)"><span class="ar">الصلاة</span><span class="en">Salah</span><span class="ru">Намаз</span><span class="es">Salah</span><span class="it">Preghiera</span><span class="zh">礼拜</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat1', 2)"><span class="ar">الزكاة</span><span class="en">Zakat</span><span class="ru">Закят</span><span class="es">Zakat</span><span class="it">Zakat</span><span class="zh">天课</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat1', 3)"><span class="ar">الصوم</span><span class="en">Sawm</span><span class="ru">Пост</span><span class="es">Sawm</span><span class="it">Digiuno</span><span class="zh">斋戒</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat1', 4)"><span class="ar">الحج</span><span class="en">Hajj</span><span class="ru">Хадж</span><span class="es">Hajj</span><span class="it">Hajj</span><span class="zh">朝觐</span></div>
+                </div>
+            </div>
+
+            <div class="duty-card card-2">
+                <div>
+                    <h3 class="ar">ثانياً: الواجبات العقائدية (الإيمان)</h3>
+                    <p class="ar">واجبات قلبية تتمثل في التصديق الجازم بأركان العقيدة.</p>
+                    
+                    <h3 class="en">Second: Pillars of Faith</h3>
+                    <p class="en">The articles of faith and absolute belief in the heart.</p>
+                    
+                    <h3 class="ru">2. Столпы Веры</h3>
+                    <p class="ru">Статьи веры и абсолютное убеждение в сердце.</p>
+                    
+                    <h3 class="es">2. Pilares de la Fe</h3>
+                    <p class="es">Los artículos de fe y creencia absoluta en el corazón.</p>
+                    
+                    <h3 class="it">2. Pilastri della Fede</h3>
+                    <p class="it">Gli articoli di fede e la credenza assoluta nel cuore.</p>
+                    
+                    <h3 class="zh">二、信仰的支柱</h3>
+                    <p class="zh">心中必须拥有的绝对信仰和信念。</p>
+                </div>
+                <div class="sub-boxes-container">
+                    <div class="sub-box" onclick="showSubItem('cat2', 0)"><span class="ar">بالله</span><span class="en">Allah</span><span class="ru">В Аллаха</span><span class="es">En Allah</span><span class="it">In Allah</span><span class="zh">信真主</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat2', 1)"><span class="ar">بالملائكة</span><span class="en">Angels</span><span class="ru">В Ангелов</span><span class="es">En los Ángeles</span><span class="it">Negli Angeli</span><span class="zh">信天使</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat2', 2)"><span class="ar">بالكتب</span><span class="en">Books</span><span class="ru">В Писания</span><span class="es">En los Libros</span><span class="it">Nei Libri</span><span class="zh">信经典</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat2', 3)"><span class="ar">بالرسل</span><span class="en">Messengers</span><span class="ru">В Посланников</span><span class="es">En los Mensajeros</span><span class="it">Nei Messaggeri</span><span class="zh">信使者</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat2', 4)"><span class="ar">باليوم الآخر</span><span class="en">Last Day</span><span class="ru">В Судный День</span><span class="es">En el Último Día</span><span class="it">Ultimo Giorno</span><span class="zh">信后世</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat2', 5)"><span class="ar">بالقدر</span><span class="en">Decree</span><span class="ru">В Предопределение</span><span class="es">En el Decreto</span><span class="it">Decreto Divino</span><span class="zh">信前定</span></div>
+                </div>
+            </div>
+
+            <div class="duty-card card-3">
+                <div>
+                    <h3 class="ar">ثالثاً: الواجبات الشخصية والأخلاقية</h3>
+                    <p class="ar">واجبات تتعلق بسلوك المسلم وتزكية نفسه وأخلاقه.</p>
+                    
+                    <h3 class="en">Third: Personal Duties</h3>
+                    <p class="en">Duties related to a Muslim's behavior and self-purification.</p>
+                    
+                    <h3 class="ru">3. Личные Обязанности</h3>
+                    <p class="ru">Обязанности, связанные с поведением и очищением души.</p>
+                    
+                    <h3 class="es">3. Deberes Personales</h3>
+                    <p class="es">Deberes relacionados con el comportamiento y la purificación.</p>
+                    
+                    <h3 class="it">3. Doveri Personali</h3>
+                    <p class="it">Doveri legati al comportamento e alla purificazione del musulmano.</p>
+                    
+                    <h3 class="zh">三、个人与道德义务</h3>
+                    <p class="zh">与穆斯林行为规范及自我净化相关的义务。</p>
+                </div>
+                <div class="sub-boxes-container">
+                    <div class="sub-box" onclick="showSubItem('cat3', 0)"><span class="ar">حفظ الحواس</span><span class="en">Senses</span><span class="ru">Чувства</span><span class="es">Sentidos</span><span class="it">Sensi</span><span class="zh">守护感官</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat3', 1)"><span class="ar">الصدق والأمانة</span><span class="en">Honesty</span><span class="ru">Честность</span><span class="es">Honestidad</span><span class="it">Onestà</span><span class="zh">诚实守信</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat3', 2)"><span class="ar">حفظ الفرج</span><span class="en">Chastity</span><span class="ru">Целомудрие</span><span class="es">Castidad</span><span class="it">Castità</span><span class="zh">保持贞洁</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat3', 3)"><span class="ar">طلب العلم</span><span class="en">Knowledge</span><span class="ru">Знания</span><span class="es">Conocimiento</span><span class="it">Conoscenza</span><span class="zh">求知</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat3', 4)"><span class="ar">التوبة</span><span class="en">Repentance</span><span class="ru">Покаяние</span><span class="es">Arrepentimiento</span><span class="it">Pentimento</span><span class="zh">讨白 (忏悔)</span></div>
+                </div>
+            </div>
+
+            <div class="duty-card card-4">
+                <div>
+                    <h3 class="ar">رابعاً: الواجبات الاجتماعية والأسرية</h3>
+                    <p class="ar">واجبات تنظم علاقة المسلم بالأسرة والمجتمع المحيط.</p>
+                    
+                    <h3 class="en">Fourth: Social Duties</h3>
+                    <p class="en">Duties regulating a Muslim's relationship with others.</p>
+                    
+                    <h3 class="ru">4. Социальные Обязанности</h3>
+                    <p class="ru">Обязанности, регулирующие отношения с окружающими.</p>
+                    
+                    <h3 class="es">4. Deberes Sociales</h3>
+                    <p class="es">Deberes que regulan las relaciones con los demás.</p>
+                    
+                    <h3 class="it">4. Doveri Sociali</h3>
+                    <p class="it">Doveri che regolano il rapporto del musulmano con gli altri.</p>
+                    
+                    <h3 class="zh">四、社会与家庭义务</h3>
+                    <p class="zh">规范穆斯林与家庭和周围社会关系的义务。</p>
+                </div>
+                <div class="sub-boxes-container">
+                    <div class="sub-box" onclick="showSubItem('cat4', 0)"><span class="ar">الوالدين</span><span class="en">Parents</span><span class="ru">Родители</span><span class="es">Padres</span><span class="it">Genitori</span><span class="zh">父母</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat4', 1)"><span class="ar">صلة الرحم</span><span class="en">Kinship</span><span class="ru">Родство</span><span class="es">Lazos</span><span class="it">Parentela</span><span class="zh">亲属联系</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat4', 2)"><span class="ar">الأسرة</span><span class="en">Family</span><span class="ru">Семья</span><span class="es">Familia</span><span class="it">Famiglia</span><span class="zh">家庭</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat4', 3)"><span class="ar">الجار</span><span class="en">Neighbor</span><span class="ru">Сосед</span><span class="es">Vecino</span><span class="it">Vicino</span><span class="zh">邻居</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat4', 4)"><span class="ar">الأمر بالمعروف</span><span class="en">Advice</span><span class="ru">Призыв</span><span class="es">Consejo</span><span class="it">Consiglio</span><span class="zh">劝善</span></div>
+                </div>
+            </div>
+
+            <div class="duty-card card-5">
+                <div>
+                    <h3 class="ar">خامساً: الواجبات المالية والتعاقدية</h3>
+                    <p class="ar">الأحكام المتعلقة بالمعاملات المالية والوفاء بالعهود.</p>
+                    
+                    <h3 class="en">Fifth: Financial Duties</h3>
+                    <p class="en">Rules concerning financial transactions and contracts.</p>
+                    
+                    <h3 class="ru">5. Финансовые Обязанности</h3>
+                    <p class="ru">Правила, касающиеся финансовых сделок и договоров.</p>
+                    
+                    <h3 class="es">5. Deberes Financieros</h3>
+                    <p class="es">Reglas sobre transacciones financieras y contratos.</p>
+                    
+                    <h3 class="it">5. Doveri Finanziari</h3>
+                    <p class="it">Regole relative alle transazioni finanziarie e ai contratti.</p>
+                    
+                    <h3 class="zh">五、财务与合同义务</h3>
+                    <p class="zh">有关财务交易和信守合同的规则。</p>
+                </div>
+                <div class="sub-boxes-container">
+                    <div class="sub-box" onclick="showSubItem('cat5', 0)"><span class="ar">الوفاء بالعقود</span><span class="en">Contracts</span><span class="ru">Договоры</span><span class="es">Contratos</span><span class="it">Contratti</span><span class="zh">合同</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat5', 1)"><span class="ar">العدل بلا ربا</span><span class="en">No Riba</span><span class="ru">Без Риба</span><span class="es">Sin Riba</span><span class="it">Senza Riba</span><span class="zh">禁利息</span></div>
+                    <div class="sub-box" onclick="showSubItem('cat5', 2)"><span class="ar">حق الأجير</span><span class="en">Workers</span><span class="ru">Работники</span><span class="es">Trabajadores</span><span class="it">Lavoratori</span><span class="zh">劳工权利</span></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="sub-item-screen" class="screen-container">
+        <button class="back-btn" onclick="hideSubItem()">
+            <span class="ar">➔ عودة للرئيسية</span><span class="en">🡠 Go Back</span><span class="ru">🡠 Назад</span><span class="es">🡠 Volver</span><span class="it">🡠 Indietro</span><span class="zh">🡠 返回</span>
+        </button>
+        
+        <h1 id="sub-title-ar" class="detail-title ar">العنوان</h1>
+        <h1 id="sub-title-en" class="detail-title en">Title</h1>
+        <h1 id="sub-title-ru" class="detail-title ru">Название</h1>
+        <h1 id="sub-title-es" class="detail-title es">Título</h1>
+        <h1 id="sub-title-it" class="detail-title it">Titolo</h1>
+        <h1 id="sub-title-zh" class="detail-title zh">标题</h1>
+        
+        <div id="sub-content-ar" class="detail-content ar">التفاصيل...</div>
+        <div id="sub-content-en" class="detail-content en">Details...</div>
+        <div id="sub-content-ru" class="detail-content ru">Детали...</div>
+        <div id="sub-content-es" class="detail-content es">Detalles...</div>
+        <div id="sub-content-it" class="detail-content it">Dettagli...</div>
+        <div id="sub-content-zh" class="detail-content zh">细节...</div>
+        
+        <a id="sub-video-link" href="#" target="_blank" class="detail-video-btn">
+            <span class="ar">شاهد الشرح العملي 🎥</span><span class="en">Watch Practical Tutorial 🎥</span>
+            <span class="ru">Смотреть Практическое Руководство 🎥</span><span class="es">Ver Tutorial Práctico 🎥</span>
+            <span class="it">Guarda il Tutorial Pratico 🎥</span><span class="zh">观看实用教程 🎥</span>
+        </a>
+    </div>
+
+    <div id="slides-screen" class="screen-container">
+        <button class="back-btn" onclick="closeSlides()">
+            <span class="ar">➔ عودة للرئيسية</span><span class="en">🡠 Go Back</span><span class="ru">🡠 Назад</span><span class="es">🡠 Volver</span><span class="it">🡠 Indietro</span><span class="zh">🡠 返回</span>
+        </button>
+
+        <!-- Slide 1 -->
+        <div id="slide-1" class="slide-container active">
+            <h1 class="detail-title ar" style="background:var(--color-card-1)">خطة التأسيس للمسلم الجديد</h1>
+            <h1 class="detail-title en" style="background:var(--color-card-1)">Foundation Plan for New Muslims</h1>
+            <h1 class="detail-title ru" style="background:var(--color-card-1)">Базовый План для Новых Мусульман</h1>
+            <h1 class="detail-title es" style="background:var(--color-card-1)">Plan Básico para Nuevos Musulmanes</h1>
+            <h1 class="detail-title it" style="background:var(--color-card-1)">Piano di Base per Nuovi Musulmani</h1>
+            <h1 class="detail-title zh" style="background:var(--color-card-1)">新穆斯林基础计划</h1>
+            
+            <div class="detail-content ar">
+                <p>مرحباً بك في الإسلام. هذه الخطة صُممت لترشدك إلى أهم 3 ركائز يجب أن تبدأ بها رحلتك:</p>
+                <ol class="detail-list">
+                    <li>فهم التوحيد: الإيمان المطلق بوحدانية الله.</li>
+                    <li>الطهارة والصلاة: عماد الدين والاتصال المباشر بربك.</li>
+                    <li>الأخلاق والمعاملات: كيف تتصرف كمسلم مع نفسك والآخرين.</li>
+                </ol>
+            </div>
+            <div class="detail-content en">
+                <p>Welcome to Islam. This plan is designed to guide you through the 3 most important pillars to start your journey:</p>
+                <ol class="detail-list">
+                    <li>Understanding Tawheed: Absolute belief in the Oneness of Allah.</li>
+                    <li>Purity & Prayer: The pillar of religion and direct connection with your Lord.</li>
+                    <li>Manners & Dealings: How to behave as a Muslim with yourself and others.</li>
+                </ol>
+            </div>
+            <div class="detail-content ru">
+                <p>Добро пожаловать в Ислам. Этот план разработан, чтобы провести вас через 3 важнейших столпа для начала вашего пути:</p>
+                <ol class="detail-list">
+                    <li>Понимание Таухида: Абсолютная вера в Единобожие.</li>
+                    <li>Очищение и Молитва: Опора религии и прямая связь с вашим Господом.</li>
+                    <li>Нравственность: Как вести себя мусульманину с собой и другими.</li>
+                </ol>
+            </div>
+            <div class="detail-content es">
+                <p>Bienvenido al Islam. Este plan está diseñado para guiarte a través de los 3 pilares más importantes para comenzar tu viaje:</p>
+                <ol class="detail-list">
+                    <li>Entendiendo el Tawhid: Creencia absoluta en la Unicidad de Allah.</li>
+                    <li>Pureza y Oración: El pilar de la religión y la conexión directa con tu Señor.</li>
+                    <li>Modales y Trato: Cómo comportarse como musulmán contigo mismo y con los demás.</li>
+                </ol>
+            </div>
+            <div class="detail-content it">
+                <p>Benvenuti nell'Islam. Questo piano è progettato per guidarti attraverso i 3 pilastri più importanti per iniziare il tuo viaggio:</p>
+                <ol class="detail-list">
+                    <li>Comprendere il Tawhid: Credenza assoluta nell'Unicità di Allah.</li>
+                    <li>Purezza e Preghiera: Il pilastro della religione e connessione diretta con il tuo Signore.</li>
+                    <li>Buone Maniere: Come comportarsi come musulmano con se stessi e gli altri.</li>
+                </ol>
+            </div>
+            <div class="detail-content zh">
+                <p>欢迎来到伊斯兰教。本计划旨在引导您了解开始您的旅程最重要的3个支柱：</p>
+                <ol class="detail-list">
+                    <li>理解认主独一 (Tawheed)：对真主独一性的绝对信仰。</li>
+                    <li>洁净与礼拜：宗教的支柱，与您的主直接联系。</li>
+                    <li>礼仪与交往：作为穆斯林如何对待自己和他人。</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div id="slide-2" class="slide-container">
+            <h1 class="detail-title ar" style="background:var(--color-card-2)">الشهادة (مفتاح الإسلام)</h1>
+            <h1 class="detail-title en" style="background:var(--color-card-2)">The Shahada (Key to Islam)</h1>
+            <h1 class="detail-title ru" style="background:var(--color-card-2)">Шахада (Ключ к Исламу)</h1>
+            <h1 class="detail-title es" style="background:var(--color-card-2)">La Shahada (La llave del Islam)</h1>
+            <h1 class="detail-title it" style="background:var(--color-card-2)">La Shahada (Chiave dell'Islam)</h1>
+            <h1 class="detail-title zh" style="background:var(--color-card-2)">作证词 (伊斯兰教的钥匙)</h1>
+            
+            <div class="detail-content">
+                <div style="text-align:center; padding: 2rem; background: var(--step-bg); border-radius:12px; margin-bottom: 2rem; border: 1px solid var(--border-color);">
+                    <h2 class="ar" style="font-size:2rem; margin-bottom:1rem;">"أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّٰهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّٰهِ"</h2>
+                    <h2 class="en ru es it zh" style="font-size:2rem; margin-bottom:1rem; line-height: 1.4;">"Ash-hadu alla ilaha illa-Allah, wa ash-hadu anna Muhammadan rasul-Allah."</h2>
+                    
+                    <p class="en" style="font-size:1.3rem; opacity:0.8; font-style:italic;">Translation: I bear witness that there is no deity worthy of worship but Allah, and I bear witness that Muhammad is the Messenger of Allah.</p>
+                    <p class="ru" style="font-size:1.3rem; opacity:0.8; font-style:italic;">Перевод: Я свидетельствую, что нет божества, достойного поклонения, кроме Аллаха, и я свидетельствую, что Мухаммад — Посланник Аллаха.</p>
+                    <p class="es" style="font-size:1.3rem; opacity:0.8; font-style:italic;">Traducción: Atestiguo que no hay deidad digna de adoración excepto Allah, y atestiguo que Muhammad es el Mensajero de Allah.</p>
+                    <p class="it" style="font-size:1.3rem; opacity:0.8; font-style:italic;">Traduzione: Testimonio che non c'è divinità degna di adorazione tranne Allah, e testimonio che Muhammad è il Messaggero di Allah.</p>
+                    <p class="zh" style="font-size:1.3rem; opacity:0.8; font-style:italic;">翻译：我作证万物非主，唯有真主；我作证穆罕默德，是主使者。</p>
+                </div>
+                
+                <h3 class="ar" style="margin-bottom:10px;">لماذا يقولها المسلم؟</h3>
+                <p class="ar">الشهادة هي ميثاق الدخول في الإسلام. بقولها، أنت تعترف وتقر بقلبك ولسانك أنه لا يوجد مستحق للعبادة في هذا الكون إلا الخالق الواحد (الله)، وأن محمداً ﷺ هو آخر الأنبياء والمرسلين.</p>
+                
+                <h3 class="en" style="margin-bottom:10px;">Why say the Shahada?</h3>
+                <p class="en">The Shahada is the ultimate covenant and the entry point to Islam. By declaring it, you acknowledge with your heart and tongue that there is only One Creator worthy of worship, and that Muhammad ﷺ is His final messenger.</p>
+                
+                <h3 class="ru" style="margin-bottom:10px;">Зачем произносить Шахаду?</h3>
+                <p class="ru">Шахада — это завет и врата в Ислам. Произнося её, вы признаете сердцем и языком, что только Один Творец достоин поклонения, и что Мухаммад ﷺ — Его последний посланник.</p>
+                
+                <h3 class="es" style="margin-bottom:10px;">¿Por qué decir la Shahada?</h3>
+                <p class="es">La Shahada es el pacto supremo y el punto de entrada al Islam. Al declararla, reconoces con tu corazón y lengua que solo hay Un Creador digno de adoración, y que Muhammad ﷺ es Su último mensajero.</p>
+                
+                <h3 class="it" style="margin-bottom:10px;">Perché dire la Shahada?</h3>
+                <p class="it">La Shahada è il patto supremo e il punto di ingresso all'Islam. Dichiarandolo, riconosci con il cuore e con la lingua che c'è un solo Creatore degno di adorazione e che Muhammad ﷺ è il Suo ultimo messaggero.</p>
+                
+                <h3 class="zh" style="margin-bottom:10px;">为什么要念作证词？</h3>
+                <p class="zh">作证词是进入伊斯兰教的终极契约和门户。通过宣告它，您从内心和口头上承认，只有唯一的主宰值得崇拜，而穆罕默德 ﷺ 是祂的最后一位使者。</p>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div id="slide-3" class="slide-container">
+            <h1 class="detail-title ar" style="background:var(--color-card-5)">الطهارة والصلاة</h1>
+            <h1 class="detail-title en" style="background:var(--color-card-5)">Purity & Prayer</h1>
+            <h1 class="detail-title ru" style="background:var(--color-card-5)">Очищение и Молитва</h1>
+            <h1 class="detail-title es" style="background:var(--color-card-5)">Pureza y Oración</h1>
+            <h1 class="detail-title it" style="background:var(--color-card-5)">Pureza e Preghiera</h1>
+            <h1 class="detail-title zh" style="background:var(--color-card-5)">洁净与礼拜</h1>
+            
+            <div class="detail-content">
+                <div class="danger-highlight ar">تنبيه هام جداً: الصلاة هي عماد الدين. العهد الذي بين المسلم وبين الكفر هو ترك الصلاة، فمن تركها بالكلية فقد خرج من ملة الإسلام.</div>
+                <div class="danger-highlight en">Important Warning: Prayer is the pillar of religion. The covenant between a Muslim and disbelief is prayer; whoever completely stops praying is no longer considered a Muslim.</div>
+                <div class="danger-highlight ru">Важное предупреждение: Молитва — это столп религии. Завет между мусульманином и неверием — это молитва; тот, кто полностью прекращает молиться, перестает быть мусульманином.</div>
+                <div class="danger-highlight es">Advertencia Importante: La oración es el pilar de la religión. El pacto entre un musulmán y la incredulidad es la oración; quien deja de orar por completo ya no es considerado musulmán.</div>
+                <div class="danger-highlight it">Avvertenza Importante: La preghiera è il pilastro della religione. Il patto tra un musulmano e la miscredenza è la preghiera; chi smette completamente di pregare non è più considerato musulmano.</div>
+                <div class="danger-highlight zh">重要警告：礼拜是宗教的支柱。穆斯林与不信道者之间的契约就是礼拜；完全停止礼拜的人不再被视为穆斯林。</div>
+
+                <div class="tabs-wrapper">
+                    <button class="tab-btn active" id="btn-prayer" onclick="switchMainTab('prayer')">
+                        <span class="ar">الصلاة</span><span class="en">Prayer</span><span class="ru">Молитва</span><span class="es">Oración</span><span class="it">Preghiera</span><span class="zh">礼拜</span>
+                    </button>
+                    <button class="tab-btn" id="btn-purity" onclick="switchMainTab('purity')">
+                        <span class="ar">الطهارة</span><span class="en">Purity</span><span class="ru">Очищение</span><span class="es">Pureza</span><span class="it">Purezza</span><span class="zh">洁净</span>
+                    </button>
+                </div>
+
+                <!-- Prayer Content -->
+                <div class="tab-content active" id="content-prayer">
+                    <div class="ar">
+                        <p>الصلاة فرض يومي يربطك بخالقك. وهي 5 صلوات:</p>
+                        <ul class="detail-list" style="margin-top:15px; font-weight:bold;">
+                            <li>الفجر: ركعتان (عند شروق الفجر)</li>
+                            <li>الظهر: 4 ركعات (في منتصف النهار)</li>
+                            <li>العصر: 4 ركعات (بعد الظهر)</li>
+                            <li>المغرب: 3 ركعات (بعد غروب الشمس)</li>
+                            <li>العشاء: 4 ركعات (في الليل)</li>
+                        </ul>
+                    </div>
+                    <div class="en">
+                        <p>5 daily prayers connect you to your Creator. They are:</p>
+                        <ul class="detail-list" style="margin-top:15px; font-weight:bold;">
+                            <li>Fajr: 2 units (at dawn)</li>
+                            <li>Dhuhr: 4 units (at midday)</li>
+                            <li>Asr: 4 units (afternoon)</li>
+                            <li>Maghrib: 3 units (after sunset)</li>
+                            <li>Isha: 4 units (at night)</li>
+                        </ul>
+                    </div>
+                    <div class="ru">
+                        <p>5 ежедневных молитв связывают вас с вашим Творцом:</p>
+                        <ul class="detail-list" style="margin-top:15px; font-weight:bold;">
+                            <li>Фаджр: 2 ракаата (на рассвете)</li>
+                            <li>Зухр: 4 ракаата (в полдень)</li>
+                            <li>Аср: 4 ракаата (после полудня)</li>
+                            <li>Магриб: 3 ракаата (после заката)</li>
+                            <li>Иша: 4 ракаата (ночью)</li>
+                        </ul>
+                    </div>
+                    <div class="es">
+                        <p>Las 5 oraciones diarias te conectan con tu Creador:</p>
+                        <ul class="detail-list" style="margin-top:15px; font-weight:bold;">
+                            <li>Fajr: 2 unidades (al amanecer)</li>
+                            <li>Dhuhr: 4 unidades (al mediodía)</li>
+                            <li>Asr: 4 unidades (por la tarde)</li>
+                            <li>Maghrib: 3 unidades (después del atardecer)</li>
+                            <li>Isha: 4 unidades (por la noche)</li>
+                        </ul>
+                    </div>
+                    <div class="it">
+                        <p>5 preghiere quotidiane ti connettono al tuo Creatore:</p>
+                        <ul class="detail-list" style="margin-top:15px; font-weight:bold;">
+                            <li>Fajr: 2 unità (all'alba)</li>
+                            <li>Dhuhr: 4 unità (a mezzogiorno)</li>
+                            <li>Asr: 4 unità (pomeriggio)</li>
+                            <li>Maghrib: 3 unità (dopo il tramonto)</li>
+                            <li>Isha: 4 unità (di notte)</li>
+                        </ul>
+                    </div>
+                    <div class="zh">
+                        <p>5次日常礼拜将您与造物主联系起来：</p>
+                        <ul class="detail-list" style="margin-top:15px; font-weight:bold;">
+                            <li>晨礼 (Fajr): 2 拜（黎明时）</li>
+                            <li>晌礼 (Dhuhr): 4 拜（正午时）</li>
+                            <li>晡礼 (Asr): 4 拜（下午时）</li>
+                            <li>昏礼 (Maghrib): 3 拜（日落后）</li>
+                            <li>宵礼 (Isha): 4 拜（夜间）</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Purity Content -->
+                <div class="tab-content" id="content-purity">
+                    <p class="ar">يجب أن يكون المسلم طاهراً بالكامل قبل الصلاة. ولها أقسام:</p>
+                    <p class="en">A Muslim must be fully pure before praying. It requires main things:</p>
+                    <p class="ru">Мусульманин должен быть полностью чист перед молитвой. Это требует:</p>
+                    <p class="es">Un musulmán debe estar completamente puro antes de orar. Requiere:</p>
+                    <p class="it">Un musulmano deve essere completamente puro prima di pregare. Richiede:</p>
+                    <p class="zh">穆斯林在礼拜前必须保持完全的洁净。这分为：</p>
+
+                    <div class="sub-tabs-wrapper">
+                        <button class="sub-tab-btn active" id="sbtn-ghusl" onclick="switchSubTab('ghusl')"><span class="ar">الغسل</span><span class="en">Ghusl</span><span class="ru">Гусль</span><span class="es">Ghusl</span><span class="it">Ghusl</span><span class="zh">大净</span></button>
+                        <button class="sub-tab-btn" id="sbtn-wudu" onclick="switchSubTab('wudu')"><span class="ar">الوضوء</span><span class="en">Wudu</span><span class="ru">Вуду</span><span class="es">Wudu</span><span class="it">Wudu</span><span class="zh">小净</span></button>
+                        <button class="sub-tab-btn" id="sbtn-tayammum" onclick="switchSubTab('tayammum')"><span class="ar">التيمم</span><span class="en">Tayammum</span><span class="ru">Таяммум</span><span class="es">Tayammum</span><span class="it">Tayammum</span><span class="zh">代净</span></button>
+                    </div>
+
+                    <div class="sub-tab-content active" id="scontent-ghusl">
+                        <p class="ar"><strong>الغسل (الطهارة الكبرى):</strong> غسل كامل الجسد بالماء مع النية. واجب بعد العلاقة الزوجية أو انتهاء الدورة الشهرية.</p>
+                        <p class="en"><strong>Ghusl (Full Bath):</strong> A full body wash with intention. Required after major impurity (like marital relations or menstruation).</p>
+                        <p class="ru"><strong>Гусль (Полное омовение):</strong> Омовение всего тела с намерением. Обязательно после большого осквернения.</p>
+                        <p class="es"><strong>Ghusl (Baño Completo):</strong> Un lavado de cuerpo completo con intención. Requerido después de impureza mayor.</p>
+                        <p class="it"><strong>Ghusl (Bagno Completo):</strong> Lavaggio di tutto il corpo con intenzione. Richiesto dopo un'impurità maggiore.</p>
+                        <p class="zh"><strong>大净 (Ghusl):</strong> 带有举意（意图）的全身沐浴。在发生大不洁（如夫妻生活或月经）后必须进行。</p>
+                    </div>
+                    <div class="sub-tab-content" id="scontent-wudu">
+                        <p class="ar"><strong>الوضوء (الطهارة الصغرى):</strong> غسل أعضاء محددة (الوجه، اليدين، مسح الرأس، غسل القدمين). يجب للحدث الأصغر كالنوم وقضاء الحاجة.</p>
+                        <p class="en"><strong>Wudu (Ablution):</strong> Washing specific parts (face, hands, head, feet). Required for minor impurity (using bathroom, sleeping).</p>
+                        <p class="ru"><strong>Вуду (Малое омовение):</strong> Омовение определенных частей тела (лицо, руки, голова, ноги). Обязательно для малого осквернения.</p>
+                        <p class="es"><strong>Wudu (Ablución):</strong> Lavar partes específicas (cara, manos, cabeza, pies). Requerido para impureza menor (usar el baño, dormir).</p>
+                        <p class="it"><strong>Wudu (Abluzione):</strong> Lavare parti specifiche (viso, mani, testa, piedi). Richiesto per impurità minori (uso del bagno, sonno).</p>
+                        <p class="zh"><strong>小净 (Wudu):</strong> 清洗特定部位（脸、手、头、脚）。在发生小不洁（如如厕、睡眠）后必须进行。</p>
+                    </div>
+                    <div class="sub-tab-content" id="scontent-tayammum">
+                        <p class="ar"><strong>التيمم:</strong> (إذا لم يتوفر الماء أو كان يضر المريض). يكون بضرب اليدين على التراب الطاهر ومسح الوجه والكفين مرة واحدة.</p>
+                        <p class="en"><strong>Tayammum:</strong> (If no water is available). Striking clean earth and wiping face and hands once.</p>
+                        <p class="ru"><strong>Таяммум:</strong> (Если нет воды). Протирание лица и рук чистой землей один раз.</p>
+                        <p class="es"><strong>Tayammum:</strong> (Si no hay agua disponible). Consiste en limpiar cara y manos con tierra limpia una vez.</p>
+                        <p class="it"><strong>Tayammum:</strong> (Se non c'è acqua). Consiste nel pulire il viso e le mani con terra pulita una volta.</p>
+                        <p class="zh"><strong>代净 (Tayammum):</strong> （如果没有水或用水会致病）。用干净的土拍打双手，然后抹脸和双手一次即可。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div id="slide-4" class="slide-container">
+            <h1 class="detail-title ar" style="background:var(--color-card-4)">نمط الحياة (الحلال والحرام)</h1>
+            <h1 class="detail-title en" style="background:var(--color-card-4)">Dietary & Lifestyle Basics</h1>
+            <h1 class="detail-title ru" style="background:var(--color-card-4)">Основы образа жизни и питания</h1>
+            <h1 class="detail-title es" style="background:var(--color-card-4)">Conceptos Básicos de Dieta y Estilo de Vida</h1>
+            <h1 class="detail-title it" style="background:var(--color-card-4)">Basi di Dieta e Stile di Vita</h1>
+            <h1 class="detail-title zh" style="background:var(--color-card-4)">饮食与生活方式基础</h1>
+            
+            <div class="detail-content">
+                <div class="ar">
+                    <p style="margin-bottom: 1.5rem;"><strong>الغذاء:</strong> التغيير الأسرع في حياتك سيبدأ بتجنب الكحول ولحم الخنزير تماماً، والانتقال تدريجياً لتناول اللحوم (الحلال).</p>
+                    <p><strong>العادات:</strong> التخلص من العادات الضارة (كالقمار أو التعامل بالربا المالي)، والتركيز على الصدق، والحياء، والأخلاق النبيلة في التعاملات اليومية.</p>
+                </div>
+                <div class="en">
+                    <p style="margin-bottom: 1.5rem;"><strong>Diet:</strong> The most immediate lifestyle changes usually involve food. This means avoiding alcohol, pork, and eventually transitioning to strictly Halal meats.</p>
+                    <p><strong>Habits:</strong> Phasing out harmful habits (like gambling or engaging in financial interest/Riba) and focusing on honesty, modesty, and ethical behavior in daily interactions.</p>
+                </div>
+                <div class="ru">
+                    <p style="margin-bottom: 1.5rem;"><strong>Питание:</strong> Немедленные изменения касаются еды. Избегание алкоголя, свинины и переход на Халяль.</p>
+                    <p><strong>Привычки:</strong> Отказ от вредных привычек (азартные игры, ростовщичество) и фокус на честности, скромности и этичном поведении.</p>
+                </div>
+                <div class="es">
+                    <p style="margin-bottom: 1.5rem;"><strong>Dieta:</strong> Los cambios más inmediatos involucran la comida. Evitar el alcohol, la carne de cerdo y hacer la transición a carnes Halal.</p>
+                    <p><strong>Hábitos:</strong> Eliminar hábitos dañinos (juegos de azar, intereses financieros/Riba) y enfocarse en la honestidad, modestia y comportamiento ético.</p>
+                </div>
+                <div class="it">
+                    <p style="margin-bottom: 1.5rem;"><strong>Dieta:</strong> I cambiamenti più immediati riguardano il cibo. Evitare l'alcol, la carne di maiale e passare gradualmente a carni Halal.</p>
+                    <p><strong>Abitudini:</strong> Eliminare le cattive abitudini (gioco d'azzardo, Riba) e concentrarsi su onestà, modestia e comportamento etico.</p>
+                </div>
+                <div class="zh">
+                    <p style="margin-bottom: 1.5rem;"><strong>饮食：</strong>最直接的生活方式改变通常涉及食物。这意味着避免饮酒、吃猪肉，并逐渐过渡到清真肉类。</p>
+                    <p><strong>习惯：</strong>改掉不良习惯（如赌博或涉及利息），注重诚实、端庄和日常交往中的道德行为。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div id="slide-5" class="slide-container">
+            <h1 class="detail-title ar" style="background:var(--color-card-3)">الارتباط بالقرآن الكريم</h1>
+            <h1 class="detail-title en" style="background:var(--color-card-3)">Connecting with the Quran</h1>
+            <h1 class="detail-title ru" style="background:var(--color-card-3)">Связь с Кораном</h1>
+            <h1 class="detail-title es" style="background:var(--color-card-3)">Conectando con el Corán</h1>
+            <h1 class="detail-title it" style="background:var(--color-card-3)">Connessione con il Corano</h1>
+            <h1 class="detail-title zh" style="background:var(--color-card-3)">与《古兰经》建立联系</h1>
+            
+            <div class="detail-content">
+                <div class="ar">
+                    <p style="margin-bottom: 1.5rem;">لا يُشترط للمسلم الجديد تعلم العربية في يوم وليلة. التركيز المبدئي يجب أن يكون على قراءة ترجمة واضحة وجيدة لمعاني القرآن بلغتك الأم لفهم رسالة الله.</p>
+                    <p>بالتزامن مع ذلك، يجب تعلم نطق ومعنى السورة الافتتاحية (سورة الفاتحة)، لأنها شرط أساسي لأداء الصلوات اليومية.</p>
+                </div>
+                <div class="en">
+                    <p style="margin-bottom: 1.5rem;">A new Muslim doesn't need to know Arabic overnight. The immediate focus should be on reading a good, clear translation of the Quran in their native language to understand God's message.</p>
+                    <p>Simultaneously, they should learn the transliteration and meaning of the opening chapter, Surah Al-Fatihah, because it is required to perform the daily prayers.</p>
+                </div>
+                <div class="ru">
+                    <p style="margin-bottom: 1.5rem;">Не нужно изучать арабский в одночасье. Сосредоточьтесь на чтении хорошего перевода Корана на вашем родном языке.</p>
+                    <p>Одновременно выучите транслитерацию и смысл суры Аль-Фатиха, необходимой для ежедневной молитвы.</p>
+                </div>
+                <div class="es">
+                    <p style="margin-bottom: 1.5rem;">Un nuevo musulmán no necesita saber árabe de la noche a la mañana. Enfócate en leer una buena traducción del Corán en tu idioma nativo.</p>
+                    <p>Al mismo tiempo, aprende la transliteración y el significado de Surah Al-Fatihah, necesaria para las oraciones diarias.</p>
+                </div>
+                <div class="it">
+                    <p style="margin-bottom: 1.5rem;">Un nuovo musulmano non ha bisogno di imparare l'arabo in un giorno. Concentrati sulla lettura di una buona traduzione del Corano nella tua lingua madre.</p>
+                    <p>Allo stesso tempo, impara la traslitterazione e il significato della Surah Al-Fatihah, necessaria per eseguire le preghiere quotidiane.</p>
+                </div>
+                <div class="zh">
+                    <p style="margin-bottom: 1.5rem;">新穆斯林不需要一夜之间学会阿拉伯语。目前的重点应该是阅读一本好的母语《古兰经》译本以理解真主的信息。</p>
+                    <p>同时，他们应该学习《开端章》（Surah Al-Fatihah）的发音和含义，因为这是日常礼拜所必需的。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div id="slide-6" class="slide-container">
+            <h1 class="detail-title ar" style="background:var(--color-card-1)">الصيام (صوم رمضان)</h1>
+            <h1 class="detail-title en" style="background:var(--color-card-1)">Fasting (Sawm)</h1>
+            <h1 class="detail-title ru" style="background:var(--color-card-1)">Пост (Ураза)</h1>
+            <h1 class="detail-title es" style="background:var(--color-card-1)">Ayuno (Sawm)</h1>
+            <h1 class="detail-title it" style="background:var(--color-card-1)">Digiuno (Sawm)</h1>
+            <h1 class="detail-title zh" style="background:var(--color-card-1)">斋戒 (Sawm)</h1>
+            
+            <div class="detail-content">
+                <div class="ar">
+                    <p>تعلم أحكام الصيام من الفجر إلى غروب الشمس، خاصة في شهر رمضان المبارك. الصيام هو أحد أركان الإسلام؛ فهو يبني الانضباط الذاتي، ويزرع التعاطف مع الجوعى، ويعمق الوعي الروحي (التقوى).</p>
+                </div>
+                <div class="en">
+                    <p>Learning the rules of fasting from dawn to sunset, particularly for the holy month of Ramadan. Fasting is one of the pillars of Islam; it builds self-discipline, empathy for those who are hungry, and deepens spiritual awareness (Taqwa).</p>
+                </div>
+                <div class="ru">
+                    <p>Изучение правил поста от рассвета до заката в Рамадан. Пост развивает самодисциплину, сострадание к голодным и углубляет духовность (Таква).</p>
+                </div>
+                <div class="es">
+                    <p>Aprender las reglas del ayuno desde el amanecer hasta el atardecer en Ramadán. Desarrolla la autodisciplina, la empatía por los hambrientos y profundiza la conciencia espiritual (Taqwa).</p>
+                </div>
+                <div class="it">
+                    <p>Imparare le regole del digiuno dall'alba al tramonto nel mese di Ramadan. Il digiuno costruisce l'autodisciplina, l'empatia per chi ha fame e approfondisce la consapevolezza spirituale (Taqwa).</p>
+                </div>
+                <div class="zh">
+                    <p>学习在斋月从黎明到日落的把斋规则。斋戒是伊斯兰教的支柱之一；它能培养自律、对饥饿者的同理心，并加深精神觉悟（Taqwa）。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7 -->
+        <div id="slide-7" class="slide-container">
+            <h1 class="detail-title ar" style="background:var(--color-card-2)">الصدقات (الزكاة والصدقة)</h1>
+            <h1 class="detail-title en" style="background:var(--color-card-2)">Understanding Charity (Zakat & Sadaqah)</h1>
+            <h1 class="detail-title ru" style="background:var(--color-card-2)">Милостыня (Закят и Садака)</h1>
+            <h1 class="detail-title es" style="background:var(--color-card-2)">Caridad (Zakat y Sadaqah)</h1>
+            <h1 class="detail-title it" style="background:var(--color-card-2)">Carità (Zakat & Sadaqah)</h1>
+            <h1 class="detail-title zh" style="background:var(--color-card-2)">施舍与天课 (Zakat & Sadaqah)</h1>
+            
+            <div class="detail-content">
+                <div class="ar">
+                    <p style="margin-bottom: 1.5rem;"><strong>الزكاة:</strong> تعلم أحكام الصدقة السنوية الإلزامية (عادة 2.5% من المال المدخر الذي بلغ النصاب) وتُعطى للمحتاجين. وهي تطهير لأموال الإنسان.</p>
+                    <p><strong>الصدقة:</strong> ممارسة العطاء التطوعي. في الإسلام، الصدقة ليست مالاً فقط؛ بل إن الابتسامة، أو إماطة الأذى عن الطريق، أو مساعدة الجار كلها تُعد صدقة.</p>
+                </div>
+                <div class="en">
+                    <p style="margin-bottom: 1.5rem;"><strong>Zakat:</strong> Learning about the obligatory annual charity (usually 2.5% of qualifying saved wealth) given to those in need. It purifies a person's wealth.</p>
+                    <p><strong>Sadaqah:</strong> Practicing voluntary charity. In Islam, charity isn't just money—smiling, moving an obstacle from the road, or helping a neighbor all count as Sadaqah.</p>
+                </div>
+                <div class="ru">
+                    <p style="margin-bottom: 1.5rem;"><strong>Закят:</strong> Обязательная ежегодная милостыня (обычно 2.5% от сбережений) для нуждающихся. Она очищает богатство.</p>
+                    <p><strong>Садака:</strong> Добровольная благотворительность. В Исламе даже улыбка, устранение препятствия с дороги или помощь соседу считается Садака.</p>
+                </div>
+                <div class="es">
+                    <p style="margin-bottom: 1.5rem;"><strong>Zakat:</strong> Aprender sobre la caridad anual obligatoria (2.5% de la riqueza ahorrada) dada a los necesitados. Purifica la riqueza.</p>
+                    <p><strong>Sadaqah:</strong> Practicar la caridad voluntaria. Sonreír, mover un obstáculo o ayudar a un vecino cuentan como Sadaqah.</p>
+                </div>
+                <div class="it">
+                    <p style="margin-bottom: 1.5rem;"><strong>Zakat:</strong> Carità annuale obbligatoria (solitamente 2,5% della ricchezza risparmiata) per i bisognosi. Purifica la ricchezza.</p>
+                    <p><strong>Sadaqah:</strong> Carità volontaria. Nell'Islam, anche un sorriso o rimuovere un ostacolo dalla strada conta come Sadaqah.</p>
+                </div>
+                <div class="zh">
+                    <p style="margin-bottom: 1.5rem;"><strong>天课 (Zakat)：</strong>了解向有需要的人提供义务性的年度施舍（通常占储蓄财富的2.5%）。它能净化个人的财富。</p>
+                    <p><strong>副功施舍 (Sadaqah)：</strong>自愿的施舍。在伊斯兰教中，施舍不仅仅是钱——一个微笑、移开路上的障碍物或帮助邻居，都算作施舍。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8 -->
+        <div id="slide-8" class="slide-container">
+            <h1 class="detail-title ar" style="background:var(--color-card-5)">بناء المجتمع (الأمة)</h1>
+            <h1 class="detail-title en" style="background:var(--color-card-5)">Building a Community (The Ummah)</h1>
+            <h1 class="detail-title ru" style="background:var(--color-card-5)">Создание Общины (Умма)</h1>
+            <h1 class="detail-title es" style="background:var(--color-card-5)">Construyendo una Comunidad (La Ummah)</h1>
+            <h1 class="detail-title it" style="background:var(--color-card-5)">Costruire una Comunità (Ummah)</h1>
+            <h1 class="detail-title zh" style="background:var(--color-card-5)">建立社区 (Ummah)</h1>
+            
+            <div class="detail-content">
+                <div class="ar">
+                    <p style="margin-bottom: 1.5rem;">ممارسة الإسلام في عزلة أمر صعب جداً. خطوة حاسمة هي زيارة المسجد المحلي، وخاصة لأداء صلاة الجمعة في جماعة.</p>
+                    <p>بناء شبكة داعمة من الأصدقاء الصالحين أو إيجاد مرشد يساعدك في الإجابة على أسئلتك، يمنحك الشعور بالانتماء، ويحميك من الفتور.</p>
+                </div>
+                <div class="en">
+                    <p style="margin-bottom: 1.5rem;">Practicing Islam in isolation is very difficult. A crucial step is visiting a local mosque (Masjid), particularly for the Friday congregational prayer (Jumu'ah).</p>
+                    <p>Building a supportive network of knowledgeable friends or finding a mentor helps answer questions, provides a sense of belonging, and prevents burnout.</p>
+                </div>
+                <div class="ru">
+                    <p style="margin-bottom: 1.5rem;">Практиковать Ислам в изоляции сложно. Важный шаг — посещение местной мечети, особенно на пятничную молитву (Джума).</p>
+                    <p>Создание сети друзей или поиск наставника дает чувство принадлежности и предотвращает выгорание.</p>
+                </div>
+                <div class="es">
+                    <p style="margin-bottom: 1.5rem;">Practicar el Islam en aislamiento es muy difícil. Un paso crucial es visitar la mezquita local, particularmente para la oración del viernes (Jumu'ah).</p>
+                    <p>Construir una red de amigos de apoyo o encontrar un mentor ayuda a responder preguntas y previene el agotamiento.</p>
+                </div>
+                <div class="it">
+                    <p style="margin-bottom: 1.5rem;">Praticare l'Islam in isolamento è molto difficile. Un passo cruciale è visitare la moschea locale, in particolare per la preghiera del venerdì (Jumu'ah).</p>
+                    <p>Costruire una rete di amici o trovare un mentore aiuta a rispondere alle domande e previene l'esaurimento spirituale.</p>
+                </div>
+                <div class="zh">
+                    <p style="margin-bottom: 1.5rem;">孤立地践行伊斯兰教是非常困难的。一个关键步骤是参观当地清真寺，特别是参加周五的主麻聚礼。</p>
+                    <p>建立一个由知识渊博的朋友组成的支持网络，或找一位导师，有助于解答疑问、提供归属感，并防止信仰的疲劳。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9 -->
+        <div id="slide-9" class="slide-container">
+            <h1 class="detail-title ar" style="background:var(--color-card-4)">الاقتداء بأخلاق النبي ﷺ</h1>
+            <h1 class="detail-title en" style="background:var(--color-card-4)">Emulating Prophetic Character</h1>
+            <h1 class="detail-title ru" style="background:var(--color-card-4)">Подражание Нраву Пророка</h1>
+            <h1 class="detail-title es" style="background:var(--color-card-4)">Emulando el Carácter Profético</h1>
+            <h1 class="detail-title it" style="background:var(--color-card-4)">Emulare il Carattere Profetico</h1>
+            <h1 class="detail-title zh" style="background:var(--color-card-4)">以先知品格为榜样</h1>
+            
+            <div class="detail-content">
+                <div class="ar">
+                    <p>جزء هائل من ممارسة الإسلام يتمثل في طريقة تعاملك مع الآخرين. يركز المسلم الجديد على تحسين شخصيته لتعكس أخلاق النبي محمد ﷺ، مع إعطاء الأولوية للرحمة، والصبر، واحترام الوالدين، والحفاظ على أرقى الأخلاق.</p>
+                </div>
+                <div class="en">
+                    <p>A massive part of Islamic practice is how you treat others. A new Muslim focuses on refining their character to mirror the Prophet Muhammad (peace be upon him)—prioritizing kindness, patience, respecting parents, and maintaining excellent manners.</p>
+                </div>
+                <div class="ru">
+                    <p>Огромная часть исламской практики — это то, как вы относитесь к другим. Сосредоточьтесь на улучшении характера по примеру Пророка Мухаммада (мир ему) — доброта, терпение, уважение к родителям.</p>
+                </div>
+                <div class="es">
+                    <p>Una parte masiva de la práctica islámica es cómo tratas a los demás. Enfócate en refinar tu carácter para reflejar al Profeta Muhammad (la paz sea con él): amabilidad, paciencia y excelentes modales.</p>
+                </div>
+                <div class="it">
+                    <p>Una parte enorme della pratica islamica è come tratti gli altri. Concentrati sul perfezionamento del tuo carattere per rispecchiare il Profeta Muhammad (pace su di lui) - dando priorità a gentilezza e pazienza.</p>
+                </div>
+                <div class="zh">
+                    <p>伊斯兰实践的重要部分在于你如何对待他人。新穆斯林专注于完善自己的品格，以先知穆罕默德（祈主福安之）为榜样——把仁慈、耐心、孝顺和保持优良的礼貌放在首位。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10 -->
+        <div id="slide-10" class="slide-container">
+            <h1 class="detail-title ar" style="background:var(--color-card-1)">الحج والعمرة</h1>
+            <h1 class="detail-title en" style="background:var(--color-card-1)">Pilgrimage (Hajj & Umrah)</h1>
+            <h1 class="detail-title ru" style="background:var(--color-card-1)">Паломничество (Хадж и Умра)</h1>
+            <h1 class="detail-title es" style="background:var(--color-card-1)">Peregrinación (Hajj y Umrah)</h1>
+            <h1 class="detail-title it" style="background:var(--color-card-1)">Pellegrinaggio (Hajj e Umrah)</h1>
+            <h1 class="detail-title zh" style="background:var(--color-card-1)">朝圣 (Hajj & Umrah)</h1>
+            
+            <div class="detail-content">
+                <div class="ar">
+                    <p style="margin-bottom: 1.5rem;"><strong>فريضة الحج:</strong> هذا هدف طويل الأمد. مرة في العمر، إذا كان المسلم قادراً بدنياً ومادياً، فإنه يسافر إلى مكة لأداء فريضة الحج لإكمال الركن الأخير من أركان الإسلام.</p>
+                    <p><strong>العمرة:</strong> هي زيارة لمكة يمكن أداؤها في أي وقت من السنة. وهي سنة مؤكدة وفضلها عظيم جداً في مسح الذنوب وتجديد الإيمان.</p>
+                </div>
+                <div class="en">
+                    <p style="margin-bottom: 1.5rem;"><strong>Hajj:</strong> This is typically a long-term goal. Once in a lifetime, if a Muslim is physically and financially capable, they travel to Mecca to perform the Hajj pilgrimage to complete the final pillar of Islam.</p>
+                    <p><strong>Umrah:</strong> A lesser pilgrimage to Mecca that can be performed anytime. It is highly recommended and carries immense rewards in wiping away sins.</p>
+                </div>
+                <div class="ru">
+                    <p style="margin-bottom: 1.5rem;"><strong>Хадж:</strong> Один раз в жизни при физической и финансовой возможности, путешествие в Мекку для выполнения последнего столпа Ислама.</p>
+                    <p><strong>Умра:</strong> Малое паломничество в Мекку в любое время года. Настоятельно рекомендуется для очищения от грехов.</p>
+                </div>
+                <div class="es">
+                    <p style="margin-bottom: 1.5rem;"><strong>Hajj:</strong> Una vez en la vida, si es capaz, viajar a La Meca para realizar el pilar final del Islam.</p>
+                    <p><strong>Umrah:</strong> Una peregrinación menor a La Meca realizada en cualquier momento. Altamente recomendada para limpiar los pecados.</p>
+                </div>
+                <div class="it">
+                    <p style="margin-bottom: 1.5rem;"><strong>Hajj:</strong> Una volta nella vita, se capace, recarsi alla Mecca per compiere l'ultimo pilastro dell'Islam.</p>
+                    <p><strong>Umrah:</strong> Un pellegrinaggio minore alla Mecca che può essere eseguito in qualsiasi momento. Altamente raccomandato per cancellare i peccati.</p>
+                </div>
+                <div class="zh">
+                    <p style="margin-bottom: 1.5rem;"><strong>朝觐 (Hajj)：</strong>一生一次，如果穆斯林在身体和经济上有能力，他们前往麦加完成伊斯兰教的最后一个支柱。</p>
+                    <p><strong>副朝 (Umrah)：</strong>随时可以进行的较小朝圣。强烈推荐，能够极大地消除罪过并更新信仰。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11 -->
+        <div id="slide-11" class="slide-container">
+            <h1 class="detail-title ar" style="background:var(--color-card-3)">الخاتمة والقاعدة الذهبية</h1>
+            <h1 class="detail-title en" style="background:var(--color-card-3)">Conclusion & The Golden Rule</h1>
+            <h1 class="detail-title ru" style="background:var(--color-card-3)">Заключение и Золотое Правило</h1>
+            <h1 class="detail-title es" style="background:var(--color-card-3)">Conclusión y La Regla de Oro</h1>
+            <h1 class="detail-title it" style="background:var(--color-card-3)">Conclusione e Regola d'Oro</h1>
+            <h1 class="detail-title zh" style="background:var(--color-card-3)">结论与黄金法则</h1>
+            
+            <div class="detail-content">
+                <div class="golden-highlight ar">القاعدة الذهبية: خذ الأمور بروية.<br><br>القرآن نزل متفرقاً على مدار 23 عاماً، وليس في ليلة واحدة. محاولة تطبيق كل حكم شرعي في اليوم الأول غالباً ما تؤدي إلى الإرهاق الشديد. الاستمرارية المتدرجة في الأساسيات (كالصلوات اليومية) أفضل دائماً من التسرع.</div>
+                <div class="golden-highlight en">The golden rule: Take it slow.<br><br>The Quran was revealed over 23 years, not overnight. Trying to implement every single ruling on day one often leads to being overwhelmed. Gradual consistency in the basics (like the daily prayers) is always better than rushing.</div>
+                <div class="golden-highlight ru">Золотое правило: Не спешите.<br><br>Коран ниспосылался в течение 23 лет. Попытка внедрить каждое правило в первый же день приведет к выгоранию. Постепенное постоянство в основах всегда лучше спешки.</div>
+                <div class="golden-highlight es">La regla de oro: Tómalo con calma.<br><br>El Corán fue revelado a lo largo de 23 años. Intentar implementar cada regla el primer día lleva al agotamiento. La consistencia gradual en lo básico es siempre mejor que apresurarse.</div>
+                <div class="golden-highlight it">La regola d'oro: Fai le cose con calma.<br><br>Il Corano è stato rivelato in 23 anni. Cercare di implementare ogni singola regola il primo giorno porta spesso a sentirsi sopraffatti. La costanza graduale è meglio della fretta.</div>
+                <div class="golden-highlight zh">黄金法则：慢慢来。<br><br>《古兰经》历经23年才降示完毕。如果试图在第一天就执行所有的规定，往往会让人不知所措。在基础上（如日常礼拜）保持循序渐进的坚持，总是胜过仓促行事。</div>
+
+                <div class="ar" style="margin-top: 2rem; font-size: 1.3rem;">
+                    <p style="margin-bottom: 1rem;">نرجو الانتباه إلى أن هناك تفاصيل وواجبات أخرى مهمة مذكورة في الشاشة الرئيسية لهذا الدليل، ننصحك بالاطلاع عليها.</p>
+                    <p style="margin-bottom: 2rem;">نسألكم العفو عن أي تقصير أو خطأ، وشكراً لكم على قراءتكم.</p>
+                    <hr style="border-color: var(--border-color); margin-bottom: 2rem;">
+                    <p style="text-align: center; font-weight: bold; opacity: 0.8;">تم إعداد هذا العمل بواسطة:<br>الفقير إلى الله، البراء جمال (Baraa Jamal)</p>
+                </div>
+                <div class="en" style="margin-top: 2rem; font-size: 1.3rem;">
+                    <p style="margin-bottom: 1rem;">Please note that there is other important stuff and details mentioned in the main page of this guide.</p>
+                    <p style="margin-bottom: 2rem;">Forgive us for any shortcomings, and thank you for reading.</p>
+                    <hr style="border-color: var(--border-color); margin-bottom: 2rem;">
+                    <p style="text-align: center; font-weight: bold; opacity: 0.8;">This was made by the one in need of Allah,<br>Baraa Jamal</p>
+                </div>
+                <div class="ru" style="margin-top: 2rem; font-size: 1.3rem;">
+                    <p style="margin-bottom: 1rem;">Обратите внимание, что на главной странице этого руководства упоминаются и другие важные детали.</p>
+                    <p style="margin-bottom: 2rem;">Простите нас за любые упущения, и спасибо за чтение.</p>
+                    <hr style="border-color: var(--border-color); margin-bottom: 2rem;">
+                    <p style="text-align: center; font-weight: bold; opacity: 0.8;">Создано нуждающимся в Аллахе,<br>Бараа Джамаль (Baraa Jamal)</p>
+                </div>
+                <div class="es" style="margin-top: 2rem; font-size: 1.3rem;">
+                    <p style="margin-bottom: 1rem;">Tenga en cuenta que hay otros detalles importantes mencionados en la página principal de esta guía.</p>
+                    <p style="margin-bottom: 2rem;">Perdónenos por cualquier deficiencia, y gracias por leer.</p>
+                    <hr style="border-color: var(--border-color); margin-bottom: 2rem;">
+                    <p style="text-align: center; font-weight: bold; opacity: 0.8;">Hecho por el necesitado de Allah,<br>Baraa Jamal</p>
+                </div>
+                <div class="it" style="margin-top: 2rem; font-size: 1.3rem;">
+                    <p style="margin-bottom: 1rem;">Si prega di notare che ci sono altri dettagli importanti menzionati nella pagina principale di questa guida.</p>
+                    <p style="margin-bottom: 2rem;">Perdonateci per eventuali mancanze, e grazie per la lettura.</p>
+                    <hr style="border-color: var(--border-color); margin-bottom: 2rem;">
+                    <p style="text-align: center; font-weight: bold; opacity: 0.8;">Realizzato dal bisognoso di Allah,<br>Baraa Jamal</p>
+                </div>
+                <div class="zh" style="margin-top: 2rem; font-size: 1.3rem;">
+                    <p style="margin-bottom: 1rem;">请注意，本指南主页上还提到了其他重要内容和细节，请务必查看。</p>
+                    <p style="margin-bottom: 2rem;">如有任何不足或错误，敬请原谅。感谢您的阅读。</p>
+                    <hr style="border-color: var(--border-color); margin-bottom: 2rem;">
+                    <p style="text-align: center; font-weight: bold; opacity: 0.8;">本指南由渴求真主恩典的<br>Baraa Jamal 制作</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slides-controls">
+            <button class="slide-btn" id="btn-prev" onclick="changeSlide(-1)">
+                <span class="ar">السابق</span><span class="en">Previous</span><span class="ru">Назад</span><span class="es">Anterior</span><span class="it">Precedente</span><span class="zh">上一页</span>
+            </button>
+            <div class="slide-indicator" id="slide-indicator">1 / 11</div>
+            <button class="slide-btn" id="btn-next" onclick="changeSlide(1)">
+                <span class="ar">التالي</span><span class="en">Next</span><span class="ru">Далее</span><span class="es">Siguiente</span><span class="it">Seguente</span><span class="zh">下一页</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const dutiesDetails = {
+            'cat1': {
+                colorClass: 'var(--color-card-1)',
+                subItems: [
+                    { 
+                        titleAr: 'الشهادتان', titleEn: 'Shahada', titleRu: 'Шахада', titleEs: 'Shahada', titleIt: 'Shahada', titleZh: '作证词 (Shahada)',
+                        contentAr: `<p style="font-size: 2rem; text-align: center; font-weight: bold; margin-bottom: 20px;">"أَشْهَدُ أَنْ لَا إِلَٰهَ إِلَّا اللَّٰهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللَّٰهِ"</p><p>النطق والإقرار بأن "لا إله إلا الله، وأن محمداً رسول الله". وهي مفتاح الدخول في الإسلام.</p>`, 
+                        contentEn: `<p style="font-size: 1.5rem; text-align: center; font-style: italic; margin-bottom: 20px;">"Ash-hadu alla ilaha illa-Allah, wa ash-hadu anna Muhammadan rasul-Allah."</p><p>The declaration of faith: There is no deity worthy of worship but Allah, and Muhammad is His Messenger.</p>`, 
+                        contentRu: `<p style="font-size: 1.5rem; text-align: center; font-style: italic; margin-bottom: 20px;">"Ашхаду алля иляха илля-Ллах, ва ашхаду анна Мухаммадан расулю-Ллах."</p><p>Свидетельство веры: Нет божества, достойного поклонения, кроме Аллаха, и Мухаммад — Его посланник.</p>`, 
+                        contentEs: `<p style="font-size: 1.5rem; text-align: center; font-style: italic; margin-bottom: 20px;">"Ash-hadu alla ilaha illa-Allah, wa ash-hadu anna Muhammadan rasul-Allah."</p><p>La declaración de fe: No hay deidad digna de adoración excepto Allah, y Muhammad es Su Mensajero.</p>`, 
+                        contentIt: `<p style="font-size: 1.5rem; text-align: center; font-style: italic; margin-bottom: 20px;">"Ash-hadu alla ilaha illa-Allah, wa ash-hadu anna Muhammadan rasul-Allah."</p><p>La dichiarazione di fede: Non c'è divinità degna di adorazione tranne Allah, e Muhammad è il Suo Messaggero.</p>`,
+                        contentZh: `<p style="font-size: 1.5rem; text-align: center; font-style: italic; margin-bottom: 20px;">"Ash-hadu alla ilaha illa-Allah, wa ash-hadu anna Muhammadan rasul-Allah."</p><p>作证词：万物非主，唯有真主；穆罕默德，是主使者。</p>`,
+                        video: 'https://www.youtube.com/results?search_query=how+to+say+shahada' 
+                    },
+                    { 
+                        titleAr: 'إقامة الصلاة', titleEn: 'Salah (Prayer)', titleRu: 'Намаз (Молитва)', titleEs: 'Salah (Oración)', titleIt: 'Salah (Preghiera)', titleZh: '礼拜 (Salah)',
+                        contentAr: `<p>أداء الصلوات الخمس المفروضة في أوقاتها بشروطها وأركانها.</p>
+                        <ul class="detail-list">
+                            <li>الفجر: ركعتان (عند شروق الفجر)</li><li>الظهر: 4 ركعات (في منتصف النهار)</li>
+                            <li>العصر: 4 ركعات (بعد الظهر)</li><li>المغرب: 3 ركعات (بعد غروب الشمس)</li><li>العشاء: 4 ركعات (في الليل)</li>
+                        </ul>`, 
+                        contentEn: `<p>Performing the five daily prayers at their prescribed times (Fajr, Dhuhr, Asr, Maghrib, Isha).</p>`, 
+                        contentRu: `<p>Совершение пяти обязательных ежедневных молитв в установленное время (Фаджр, Зухр, Аср, Магриб, Иша).</p>`, 
+                        contentEs: `<p>Realizar las cinco oraciones diarias en sus tiempos prescritos (Fajr, Dhuhr, Asr, Maghrib, Isha).</p>`, 
+                        contentIt: `<p>Eseguire le cinque preghiere quotidiane nei tempi prescritti (Fajr, Dhuhr, Asr, Maghrib, Isha).</p>`,
+                        contentZh: `<p>在规定的时间进行五次日常礼拜（晨礼、晌礼、晡礼、昏礼、宵礼）。</p>`,
+                        video: 'https://www.youtube.com/results?search_query=how+to+pray+islam+step+by+step' 
+                    },
+                    { 
+                        titleAr: 'إيتاء الزكاة', titleEn: 'Zakat (Charity)', titleRu: 'Закят (Милостыня)', titleEs: 'Zakat (Caridad)', titleIt: 'Zakat (Carità)', titleZh: '天课 (Zakat)',
+                        contentAr: `<p>إخراج قدر معين من المال للفقراء والمستحقين عند بلوغ المال النصاب ومرور الحول عليه.</p>`, 
+                        contentEn: `<p>Giving a set portion of wealth to the poor and needy when savings reach a certain threshold over a year.</p>`, 
+                        contentRu: `<p>Пожертвование определенной части богатства бедным и нуждающимся, когда сбережения достигают определенного уровня за год.</p>`, 
+                        contentEs: `<p>Dar una porción establecida de la riqueza a los pobres y necesitados cuando los ahorros alcanzan un cierto umbral.</p>`, 
+                        contentIt: `<p>Dare una porzione prestabilita della ricchezza ai poveri e ai bisognosi quando i risparmi raggiungono una certa soglia.</p>`,
+                        contentZh: `<p>当储蓄达到一定数额时，将设定比例的财富捐赠给穷人和有需要的人。</p>`,
+                        video: 'https://www.youtube.com/results?search_query=what+is+zakat' 
+                    },
+                    { 
+                        titleAr: 'صوم رمضان', titleEn: 'Sawm (Fasting)', titleRu: 'Пост (Ураза)', titleEs: 'Sawm (Ayuno)', titleIt: 'Sawm (Digiuno)', titleZh: '斋戒 (Sawm)',
+                        contentAr: `<p>الامتناع عن المفطرات من طلوع الفجر إلى غروب الشمس خلال شهر رمضان.</p>`, 
+                        contentEn: `<p>Abstaining from food, drink, and desires from dawn until sunset during the month of Ramadan.</p>`, 
+                        contentRu: `<p>Воздержание от еды, питья и желаний с рассвета до заката в течение месяца Рамадан.</p>`, 
+                        contentEs: `<p>Abstenerse de comida, bebida y deseos desde el amanecer hasta el atardecer durante el mes de Ramadán.</p>`, 
+                        contentIt: `<p>Astenersi da cibo, bevande e desideri dall'alba al tramonto durante il mese di Ramadan.</p>`,
+                        contentZh: `<p>在斋月期间，从黎明到日落，戒除饮食和个人欲望。</p>`,
+                        video: 'https://www.youtube.com/results?search_query=how+to+fast+in+islam' 
+                    },
+                    { 
+                        titleAr: 'حج البيت', titleEn: 'Hajj (Pilgrimage)', titleRu: 'Хадж (Паломничество)', titleEs: 'Hajj (Peregrinación)', titleIt: 'Hajj (Pellegrinaggio)', titleZh: '朝觐 (Hajj)',
+                        contentAr: `<p>أداء فريضة الحج مرة واحدة في العمر لمن استطاع إليه سبيلاً (بدنياً ومادياً).</p>`, 
+                        contentEn: `<p>Performing the pilgrimage to Mecca once in a lifetime for those physically and financially able.</p>`, 
+                        contentRu: `<p>Совершение паломничества в Мекку один раз в жизни для тех, кто физически и финансово способен.</p>`, 
+                        contentEs: `<p>Realizar la peregrinación a La Meca una vez en la vida para aquellos que sean capaces física y financieramente.</p>`, 
+                        contentIt: `<p>Compiere il pellegrinaggio alla Mecca una volta nella vita per coloro che ne sono fisicamente e finanziariamente capaci.</p>`,
+                        contentZh: `<p>有身体和经济能力的穆斯林，一生中至少去麦加朝觐一次。</p>`,
+                        video: 'https://www.youtube.com/results?search_query=hajj+step+by+step' 
+                    }
+                ]
+            },
+            'cat2': {
+                colorClass: 'var(--color-card-2)',
+                subItems: [
+                    { titleAr: 'بالله', titleEn: 'In Allah', titleRu: 'В Аллаха', titleEs: 'En Allah', titleIt: 'In Allah', titleZh: '信真主', contentAr: '<p>توحيده في ربوبيته وألوهيته وأسمائه وصفاته.</p>', contentEn: '<p>Belief in His Oneness, Lordship, and perfect Attributes.</p>', contentRu: '<p>Вера в Его Единство, Господство и совершенные Атрибуты.</p>', contentEs: '<p>Creencia en Su Unicidad, Señorío y Atributos perfectos.</p>', contentIt: '<p>Credenza nella Sua Unicità, Signoria e nei Suoi Attributi perfetti.</p>', contentZh: '<p>信仰真主的独一性、主宰性和完美的属性。</p>', video: 'https://www.youtube.com/results?search_query=belief+in+allah' },
+                    { titleAr: 'بالملائكة', titleEn: 'In Angels', titleRu: 'В Ангелов', titleEs: 'En los Ángeles', titleIt: 'Negli Angeli', titleZh: '信天使', contentAr: '<p>التصديق بوجودهم ووظائفهم التي كلفهم الله بها.</p>', contentEn: '<p>Belief in their existence and the duties assigned to them by Allah.</p>', contentRu: '<p>Вера в их существование и обязанности, возложенные на них Аллахом.</p>', contentEs: '<p>Creencia en su existencia y los deberes que Allah les asignó.</p>', contentIt: '<p>Credenza nella loro esistenza e nei doveri loro assegnati da Allah.</p>', contentZh: '<p>信仰天使的存在以及真主分配给它们的职责。</p>', video: 'https://www.youtube.com/results?search_query=angels+in+islam' },
+                    { titleAr: 'بالكتب', titleEn: 'In Books', titleRu: 'В Писания', titleEs: 'En los Libros', titleIt: 'Nei Libri', titleZh: '信经典', contentAr: '<p>الإيمان بأن الله أنزل كتباً على رسله، وخاتمتها القرآن الكريم.</p>', contentEn: '<p>Belief that Allah revealed books to His messengers, ending with the Quran.</p>', contentRu: '<p>Вера в то, что Аллах ниспослал писания Своим посланникам, последним из которых является Коран.</p>', contentEs: '<p>Creencia de que Allah reveló libros a Sus mensajeros, terminando con el Corán.</p>', contentIt: '<p>Credenza che Allah abbia rivelato libri ai Suoi messaggeri, terminando con il Corano.</p>', contentZh: '<p>信仰真主向他的使者降示了经典，以《古兰经》为终结。</p>', video: 'https://www.youtube.com/results?search_query=quran+revelation' },
+                    { titleAr: 'بالرسل', titleEn: 'In Messengers', titleRu: 'В Посланников', titleEs: 'En los Mensajeros', titleIt: 'Nei Messaggeri', titleZh: '信使者', contentAr: '<p>التصديق بجميع رسل الله وأنبيائه، وخاتمهم محمد ﷺ.</p>', contentEn: '<p>Belief in all of Allah\'s prophets, and that Muhammad ﷺ is the final one.</p>', contentRu: '<p>Вера во всех пророков Аллаха и в то, что Мухаммад ﷺ является последним.</p>', contentEs: '<p>Creencia en todos los profetas de Allah, y que Muhammad ﷺ es el último.</p>', contentIt: '<p>Credenza in tutti i profeti di Allah, e che Muhammad ﷺ sia l\'ultimo.</p>', contentZh: '<p>信仰所有真主的先知，并相信穆罕默德 ﷺ 是最后一位。</p>', video: 'https://www.youtube.com/results?search_query=prophets+in+islam' },
+                    { titleAr: 'باليوم الآخر', titleEn: 'In The Last Day', titleRu: 'В Судный День', titleEs: 'En el Último Día', titleIt: 'Nell\'Ultimo Giorno', titleZh: '信后世', contentAr: '<p>الإيمان بالبعث والحساب والجنة والنار.</p>', contentEn: '<p>Belief in Resurrection, Judgment, Paradise, and Hellfire.</p>', contentRu: '<p>Вера в Воскресение, Суд, Рай и Ад.</p>', contentEs: '<p>Creencia en la Resurrección, el Juicio, el Paraíso y el Infierno.</p>', contentIt: '<p>Credenza nella Resurrezione, nel Giudizio, nel Paradiso e nell\'Inferno.</p>', contentZh: '<p>信仰复活、审判、天堂和火狱。</p>', video: 'https://www.youtube.com/results?search_query=day+of+judgment+islam' },
+                    { titleAr: 'بالقدر', titleEn: 'In Divine Decree', titleRu: 'В Предопределение', titleEs: 'En el Decreto', titleIt: 'Nel Decreto Divino', titleZh: '信前定', contentAr: '<p>الإيمان بأن كل ما يقع في الكون هو بقضاء الله وقدره، خيره وشره.</p>', contentEn: '<p>Belief that everything happens by Allah\'s divine will and decree.</p>', contentRu: '<p>Вера в то, что всё происходит по божественной воле и предопределению Аллаха.</p>', contentEs: '<p>Creencia de que todo sucede por la voluntad divina y el decreto de Allah.</p>', contentIt: '<p>Credenza che tutto accada per volontà e decreto divino di Allah.</p>', contentZh: '<p>信仰一切事情的发生皆由真主的意愿和前定。</p>', video: 'https://www.youtube.com/results?search_query=qadar+in+islam' }
+                ]
+            },
+            'cat3': {
+                colorClass: 'var(--color-card-3)',
+                subItems: [
+                    { titleAr: 'حفظ الحواس', titleEn: 'Guarding Senses', titleRu: 'Защита чувств', titleEs: 'Guardar los sentidos', titleIt: 'Custodire i sensi', titleZh: '守护感官', contentAr: '<p>غض البصر عن المحرمات، وحفظ اللسان عن الكذب والغيبة والنميمة، وحفظ السمع عن الخوض في الباطل.</p>', contentEn: '<p>Lowering the gaze from the forbidden, and guarding the tongue and ears from evil.</p>', contentRu: '<p>Опускать взор от запретного и оберегать язык и слух от зла.</p>', contentEs: '<p>Bajar la mirada de lo prohibido y proteger la lengua y los oídos del mal.</p>', contentIt: '<p>Abbassare lo sguardo da ciò che è proibito e custodire la lingua e le orecchie dal male.</p>', contentZh: '<p>降低视线不看禁止的事物，并守护舌头和耳朵远离邪恶。</p>', video: 'https://www.youtube.com/results?search_query=guarding+tongue+islam' },
+                    { titleAr: 'الصدق والأمانة', titleEn: 'Honesty', titleRu: 'Честность', titleEs: 'Honestidad', titleIt: 'Onestà', titleZh: '诚实守信', contentAr: '<p>الالتزام بالصدق في القول والعمل، ورد الأمانات إلى أهلها.</p>', contentEn: '<p>Commitment to truthfulness and returning trusts to their owners.</p>', contentRu: '<p>Приверженность правдивости и возвращение доверенного имущества владельцам.</p>', contentEs: '<p>Compromiso con la veracidad y devolver la confianza a sus dueños.</p>', contentIt: '<p>Impegno per la veridicità e la restituzione dei beni affidati ai loro proprietari.</p>', contentZh: '<p>坚守诚实，并将信托物归还原主。</p>', video: 'https://www.youtube.com/results?search_query=honesty+in+islam' },
+                    { titleAr: 'حفظ الفرج', titleEn: 'Chastity', titleRu: 'Целомудрие', titleEs: 'Castidad', titleIt: 'Castità', titleZh: '保持贞洁', contentAr: '<p>العفة والابتعاد عن الزنا وكل ما يؤدي إليه.</p>', contentEn: '<p>Modesty and strictly avoiding fornication/adultery.</p>', contentRu: '<p>Скромность и строгое избегание прелюбодеяния.</p>', contentEs: '<p>Modestia y evitar estrictamente la fornicación/adulterio.</p>', contentIt: '<p>Modestia ed evitare rigorosamente la fornicazione e l\'adulterio.</p>', contentZh: '<p>保持端庄，严禁婚前和婚外性行为。</p>', video: 'https://www.youtube.com/results?search_query=chastity+in+islam' },
+                    { titleAr: 'طلب العلم', titleEn: 'Knowledge', titleRu: 'Знания', titleEs: 'Conocimiento', titleIt: 'Conoscenza', titleZh: '求知', contentAr: '<p>تعلم ما لا يسع المسلم جهله من دينه (ككيفية الصلاة، والطهارة، وأحكام الصيام).</p>', contentEn: '<p>Learning the mandatory basics of the religion (how to pray, fast, etc.).</p>', contentRu: '<p>Изучение обязательных основ религии (как молиться, поститься и т.д.).</p>', contentEs: '<p>Aprender los conceptos básicos obligatorios de la religión (cómo orar, ayunar, etc.).</p>', contentIt: '<p>Apprendere le basi obbligatorie della religione (come pregare, digiunare, ecc.).</p>', contentZh: '<p>学习宗教的强制性基础知识（如礼拜、斋戒的规则）。</p>', video: 'https://www.youtube.com/results?search_query=seeking+knowledge+islam' },
+                    { titleAr: 'التوبة', titleEn: 'Repentance', titleRu: 'Покаяние', titleEs: 'Arrepentimiento', titleIt: 'Pentimento', titleZh: '讨白 (忏悔)', contentAr: '<p>الرجوع إلى الله فوراً عند ارتكاب الذنوب والمعاصي.</p>', contentEn: '<p>Returning to Allah immediately with regret when sins are committed.</p>', contentRu: '<p>Немедленное возвращение к Аллаху с сожалением при совершении грехов.</p>', contentEs: '<p>Volver a Allah de inmediato con arrepentimiento cuando se cometen pecados.</p>', contentIt: '<p>Tornare immediatamente ad Allah con pentimento quando si commettono peccati.</p>', contentZh: '<p>犯错后立即带着悔意归向真主。</p>', video: 'https://www.youtube.com/results?search_query=how+to+repent+in+islam' }
+                ]
+            },
+            'cat4': {
+                colorClass: 'var(--color-card-4)',
+                subItems: [
+                    { titleAr: 'بر الوالدين', titleEn: 'Parents', titleRu: 'Родители', titleEs: 'Padres', titleIt: 'Genitori', titleZh: '孝敬父母', contentAr: '<p>طاعتهما في غير معصية، والإحسان إليهما، وتوفير احتياجاتهما.</p>', contentEn: '<p>Obedience (except in sin), kindness, and providing for their needs.</p>', contentRu: '<p>Послушание (кроме греха), доброта и обеспечение их нужд.</p>', contentEs: '<p>Obediencia (excepto en el pecado), amabilidad y proveer para sus necesidades.</p>', contentIt: '<p>Obbedienza (tranne nel peccato), gentilezza e provvedere alle loro necessità.</p>', contentZh: '<p>顺从（除违背信仰外）、善待并满足他们的需求。</p>', video: 'https://www.youtube.com/results?search_query=respect+parents+islam' },
+                    { titleAr: 'صلة الرحم', titleEn: 'Kinship', titleRu: 'Родство', titleEs: 'Lazos Familiares', titleIt: 'Legami Familiari', titleZh: '维系亲属', contentAr: '<p>التواصل مع الأقارب والإحسان إليهم وتفقد أحوالهم.</p>', contentEn: '<p>Maintaining connections, kindness, and checking on relatives.</p>', contentRu: '<p>Поддержание связей, доброта и забота о родственниках.</p>', contentEs: '<p>Mantener conexiones, amabilidad y preocuparse por los familiares.</p>', contentIt: '<p>Mantenere i legami, essere gentili e prendersi cura dei parenti.</p>', contentZh: '<p>维系家庭联系，善待亲属并关心他们。</p>', video: 'https://www.youtube.com/results?search_query=family+ties+islam' },
+                    { titleAr: 'رعاية الأسرة', titleEn: 'Family', titleRu: 'Семья', titleEs: 'Familia', titleIt: 'Famiglia', titleZh: '照顾家庭', contentAr: '<p>نفقة الرجل على زوجته وأبنائه، وحسن تربية الأبناء وتوجيههم.</p>', contentEn: '<p>Providing for the family and raising children with good Islamic morals.</p>', contentRu: '<p>Обеспечение семьи и воспитание детей в соответствии с исламской моралью.</p>', contentEs: '<p>Proveer para la familia y criar a los hijos con buena moral islámica.</p>', contentIt: '<p>Provvedere alla famiglia e crescere i figli con buoni principi morali islamici.</p>', contentZh: '<p>供养家庭，并以良好的伊斯兰道德教育孩子。</p>', video: 'https://www.youtube.com/results?search_query=family+rights+islam' },
+                    { titleAr: 'حق الجار', titleEn: 'Neighbor', titleRu: 'Сосед', titleEs: 'Vecino', titleIt: 'Vicini', titleZh: '善待邻居', contentAr: '<p>كف الأذى عن الجار، وتفقد أحواله، ومساعدته عند الحاجة.</p>', contentEn: '<p>Never harming neighbors and helping them when in need.</p>', contentRu: '<p>Никогда не причинять вред соседям и помогать им в нужде.</p>', contentEs: '<p>Nunca dañar a los vecinos y ayudarlos cuando lo necesiten.</p>', contentIt: '<p>Non danneggiare mai i vicini e aiutarli quando ne hanno bisogno.</p>', contentZh: '<p>绝不伤害邻居，并在他们需要时提供帮助。</p>', video: 'https://www.youtube.com/results?search_query=rights+of+neighbors+islam' },
+                    { titleAr: 'الأمر بالمعروف', titleEn: 'Advice (Good & Evil)', titleRu: 'Призыв', titleEs: 'Consejo', titleIt: 'Consiglio', titleZh: '劝善戒恶', contentAr: '<p>دعوة الناس للخير وتحذيرهم من الشر بالضوابط الشرعية، كلٌّ حسب استطاعته.</p>', contentEn: '<p>Encouraging good and politely warning against evil with wisdom.</p>', contentRu: '<p>Поощрение добра и вежливое предостережение от зла с мудростью.</p>', contentEs: '<p>Fomentar el bien y advertir cortésmente contra el mal con sabiduría.</p>', contentIt: '<p>Incoraggiare il bene e mettere in guardia educatamente dal male con saggezza.</p>', contentZh: '<p>劝导行善，以智慧和礼貌告诫人们远离邪恶。</p>', video: 'https://www.youtube.com/results?search_query=enjoining+good+islam' }
+                ]
+            },
+            'cat5': {
+                colorClass: 'var(--color-card-5)',
+                subItems: [
+                    { titleAr: 'الوفاء بالعقود', titleEn: 'Contracts', titleRu: 'Договоры', titleEs: 'Contratos', titleIt: 'Contratti', titleZh: '遵守合同', contentAr: '<p>الالتزام التام بالاتفاقيات والعقود المبرمة مع الآخرين.</p>', contentEn: '<p>Strict adherence to agreements and contracts made with others.</p>', contentRu: '<p>Строгое соблюдение соглашений и договоров, заключенных с другими.</p>', contentEs: '<p>Estricta adherencia a los acuerdos y contratos realizados con otros.</p>', contentIt: '<p>Rigoroso rispetto degli accordi e dei contratti stipulati con gli altri.</p>', contentZh: '<p>严格遵守与他人签订的协议和合同。</p>', video: 'https://www.youtube.com/results?search_query=contracts+in+islam' },
+                    { titleAr: 'العدل وتجنب الربا', titleEn: 'Fairness & No Riba', titleRu: 'Справедливость и Без Риба', titleEs: 'Justicia y Sin Riba', titleIt: 'Nessuna Riba', titleZh: '公平与禁利息', contentAr: '<p>تجنب الغش، والاحتكار، وأكل أموال الناس بالباطل (مثل الربا والرشوة).</p>', contentEn: '<p>Avoiding cheating, monopolies, and taking people\'s wealth unjustly (like Riba/Usury).</p>', contentRu: '<p>Избегание обмана, монополий и несправедливого присвоения чужого богатства (например, Риба/Ростовщичество).</p>', contentEs: '<p>Evitar engaños, monopolios y tomar la riqueza de las personas injustamente (como Riba/Usura).</p>', contentIt: '<p>Evitare inganni, monopoli e di prendere ingiustamente le ricchezze altrui (come la Riba).</p>', contentZh: '<p>避免欺诈、垄断和不公正地夺取他人的财富（如利息和高利贷）。</p>', video: 'https://www.youtube.com/results?search_query=riba+in+islam' },
+                    { titleAr: 'إعطاء الأجير حقه', titleEn: 'Workers Rights', titleRu: 'Права Работников', titleEs: 'Derechos de Trabajadores', titleIt: 'Diritti dei Lavoratori', titleZh: '劳工权利', contentAr: '<p>دفع أجور العاملين فور انتهاء عملهم وقبل أن يجف عرقهم كما وجه النبي ﷺ.</p>', contentEn: '<p>Paying workers immediately upon completion of their work.</p>', contentRu: '<p>Своевременная оплата труда работников сразу после выполнения работы.</p>', contentEs: '<p>Pagar a los trabajadores inmediatamente después de completar su trabajo.</p>', contentIt: '<p>Pagare i lavoratori immediatamente al completamento del loro lavoro.</p>', contentZh: '<p>在工人完成工作后立即全额支付工资。</p>', video: 'https://www.youtube.com/results?search_query=workers+rights+islam' }
+                ]
+            }
+        };
+
+        function showSubItem(catId, subIndex) {
+            const catData = dutiesDetails[catId];
+            const itemData = catData.subItems[subIndex];
+
+            document.getElementById('sub-title-ar').innerText = itemData.titleAr;
+            document.getElementById('sub-title-en').innerText = itemData.titleEn;
+            document.getElementById('sub-title-ru').innerText = itemData.titleRu;
+            document.getElementById('sub-title-es').innerText = itemData.titleEs;
+            document.getElementById('sub-title-it').innerText = itemData.titleIt;
+            document.getElementById('sub-title-zh').innerText = itemData.titleZh;
+            
+            document.getElementById('sub-title-ar').style.backgroundColor = catData.colorClass;
+            document.getElementById('sub-title-en').style.backgroundColor = catData.colorClass;
+            document.getElementById('sub-title-ru').style.backgroundColor = catData.colorClass;
+            document.getElementById('sub-title-es').style.backgroundColor = catData.colorClass;
+            document.getElementById('sub-title-it').style.backgroundColor = catData.colorClass;
+            document.getElementById('sub-title-zh').style.backgroundColor = catData.colorClass;
+            
+            document.getElementById('sub-content-ar').innerHTML = itemData.contentAr;
+            document.getElementById('sub-content-en').innerHTML = itemData.contentEn;
+            document.getElementById('sub-content-ru').innerHTML = itemData.contentRu;
+            document.getElementById('sub-content-es').innerHTML = itemData.contentEs;
+            document.getElementById('sub-content-it').innerHTML = itemData.contentIt;
+            document.getElementById('sub-content-zh').innerHTML = itemData.contentZh;
+            
+            document.getElementById('sub-video-link').href = itemData.video;
+
+            document.getElementById('main-view').style.display = 'none';
+            document.getElementById('sub-item-screen').style.display = 'flex';
+            window.scrollTo(0, 0);
+        }
+
+        function hideSubItem() {
+            document.getElementById('sub-item-screen').style.display = 'none';
+            document.getElementById('main-view').style.display = 'flex';
+        }
+
+        let currentSlide = 1;
+        const totalSlides = 11;
+
+        function openSlides() {
+            document.getElementById('main-view').style.display = 'none';
+            document.getElementById('slides-screen').style.display = 'flex';
+            currentSlide = 1;
+            updateSlidesUI();
+            window.scrollTo(0,0);
+        }
+
+        function closeSlides() {
+            document.getElementById('slides-screen').style.display = 'none';
+            document.getElementById('main-view').style.display = 'flex';
+        }
+
+        function changeSlide(direction) {
+            currentSlide += direction;
+            if(currentSlide < 1) currentSlide = 1;
+            if(currentSlide > totalSlides) currentSlide = totalSlides;
+            updateSlidesUI();
+        }
+
+        function updateSlidesUI() {
+            for(let i=1; i<=totalSlides; i++) {
+                document.getElementById('slide-'+i).classList.remove('active');
+            }
+            document.getElementById('slide-'+currentSlide).classList.add('active');
+
+            document.getElementById('slide-indicator').innerText = currentSlide + " / " + totalSlides;
+            document.getElementById('btn-prev').disabled = (currentSlide === 1);
+            
+            const nextBtn = document.getElementById('btn-next');
+            if (currentSlide === totalSlides) {
+                nextBtn.innerHTML = '<span class="ar">إنهاء</span><span class="en">Finish</span><span class="ru">Конец</span><span class="es">Finalizar</span><span class="it">Fine</span><span class="zh">完成</span>';
+                nextBtn.onclick = closeSlides;
+            } else {
+                nextBtn.innerHTML = '<span class="ar">التالي</span><span class="en">Next</span><span class="ru">Далее</span><span class="es">Siguiente</span><span class="it">Seguente</span><span class="zh">下一页</span>';
+                nextBtn.onclick = function() { changeSlide(1); };
+            }
+        }
+
+        function switchMainTab(tabId) {
+            document.getElementById('btn-prayer').classList.remove('active');
+            document.getElementById('btn-purity').classList.remove('active');
+            document.getElementById('content-prayer').classList.remove('active');
+            document.getElementById('content-purity').classList.remove('active');
+            document.getElementById('btn-' + tabId).classList.add('active');
+            document.getElementById('content-' + tabId).classList.add('active');
+        }
+
+        function switchSubTab(subTabId) {
+            document.getElementById('sbtn-ghusl').classList.remove('active');
+            document.getElementById('sbtn-wudu').classList.remove('active');
+            document.getElementById('sbtn-tayammum').classList.remove('active');
+            document.getElementById('scontent-ghusl').classList.remove('active');
+            document.getElementById('scontent-wudu').classList.remove('active');
+            document.getElementById('scontent-tayammum').classList.remove('active');
+            document.getElementById('sbtn-' + subTabId).classList.add('active');
+            document.getElementById('scontent-' + subTabId).classList.add('active');
+        }
+
+        function changeLanguage(langCode) {
+            const htmlTag = document.documentElement;
+            htmlTag.setAttribute('lang', langCode);
+            if (langCode === 'ar') {
+                htmlTag.setAttribute('dir', 'rtl');
+            } else {
+                htmlTag.setAttribute('dir', 'ltr');
+            }
+            
+            if (document.getElementById('slides-screen').style.display === 'flex') {
+                updateSlidesUI(); 
+            }
+        }
+
+        function toggleTheme() {
+            const htmlTag = document.documentElement;
+            const themeBtn = document.getElementById('theme-btn');
+            if (htmlTag.getAttribute('data-theme') === 'light') {
+                htmlTag.removeAttribute('data-theme'); 
+                themeBtn.innerText = '☀️'; localStorage.setItem('theme', 'dark');
+            } else {
+                htmlTag.setAttribute('data-theme', 'light');
+                themeBtn.innerText = '🌙'; localStorage.setItem('theme', 'light');
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (document.documentElement.getAttribute('data-theme') === 'light') {
+                document.getElementById('theme-btn').innerText = '🌙';
+            }
+        });
+    </script>
+</body>
+</html>
